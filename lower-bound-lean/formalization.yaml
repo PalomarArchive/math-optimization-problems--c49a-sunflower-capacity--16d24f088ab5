@@ -8,11 +8,13 @@ project:
     C_49a := limsup_{n -> infty} f(n)^(1/n) > 1571634061627 / 10^12 (1.571634061627)
     and (1571634061627 / 10^12)^n < f(n) for all sufficiently large n
     (teorth/optimizationproblems constant 49a). Uses a 10-state, 15-bit strongly
-    3-sunflower-free automaton anchored on Manan Gupta's CC0 1.0 17-point base
-    family and adapting Will Kirschenman's CC BY-NC-SA 4.0 walk-gluing proofs.
+    3-sunflower-free automaton anchored on the 17-point, 1,754-set base family
+    from Kirschenman's pinned Replay files (attributed to Manan Gupta under
+    CC0 1.0) and adapting Will Kirschenman's CC BY-NC-SA 4.0 walk-gluing proofs.
     Numerical computation gives rho(M) approx. 881.599814267814; the Lean proof
-    certifies the exact rational growth factor 88159981209768 / 10^11 via
-    LSB-first radix tries and an integer sub-eigenvector.
+    certifies the rational lower bound 88159981209768 / 10^11 on the
+    per-transition growth rate via LSB-first radix tries and an integer
+    sub-eigenvector.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -35,21 +37,26 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Introduced the 4-state, 15-bit walk over Gupta's 17-point base family
-      (reaching > 1.57162506806634606505*). Upstream Lean/ is licensed under
-      CC BY-NC-SA 4.0 (root repo and Replay/ under MIT). C49a/Automaton.lean
-      adapts Lean/Walk.lean (finite-state gluing definitions and inductive walk
-      counting), and 8 of the 40 edge word sets in C49a/Data.lean match
-      Replay/{0,1,2,3,4,5,9,13}.txt verbatim (see THIRD_PARTY_NOTICES.md).
-  - title: "17-point, 1,754-set strongly 3-sunflower-free base data for 49a"
+      Introduced the 4-state, 15-bit walk (reaching > 1.57162506806634606505*),
+      building on the Kirschenman-Gupta 26-state development (see upstream
+      SOURCES.md). C49a/Automaton.lean adapts Lean/Walk.lean (CC BY-NC-SA 4.0),
+      and 8 of the 40 edge tries in C49a/Data.lean have decoded word sets
+      matching pinned Replay/{0,1,2,3,4,5,9,13}.txt (MIT / CC0 1.0; full
+      notices in THIRD_PARTY_NOTICES.md).
+  - title: "17-point, 1,754-set base family (as distributed in Kirschenman c49a-sunflower-15bit Replay/)"
     authors:
       - "Manan Gupta"
-    id: "https://github.com/mnn31/sunflower-49a"
+    id: "https://github.com/willk30/optimization-certificates/blob/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit/Replay/Gupta-NOTICE.txt"
     type: "other"
-    location: "https://github.com/mnn31/sunflower-49a"
+    location: "https://github.com/willk30/optimization-certificates/tree/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit/Replay"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "CC0 1.0 17-point, 1,754-set base family used on the upper-left 2x2 state transitions {0, 1} x {0, 1}."
+    note: >-
+      CC0 1.0 17-point, 1,754-set strongly 3-sunflower-free base family as
+      distributed in Replay/{0,1,4,5}.txt (with Replay/Gupta-NOTICE.txt), used
+      on the upper-left 2x2 state transitions {0, 1} x {0, 1}. See also
+      Kirschenman's SOURCES.md for the upstream development chain with
+      mnn31/sunflower-49a and c49a-sunflower-26.
   - title: "Intersection Statements for Systems of Sets"
     authors:
       - "Walter A. Deuber"
@@ -99,7 +106,7 @@ sources:
     note: "Public problem table defining C_49a and recording upper and lower bounds."
 
 related_formalizations:
-  - id: "https://github.com/dxspacescience/c49a-sunflower-capacity/tree/b5b9c627d75096ccbfd5288ec94977cd78437add"
+  - id: "https://github.com/math-optimization-problems/c49a-sunflower-capacity/tree/b5b9c627d75096ccbfd5288ec94977cd78437add"
     relationship: "supersedes"
     note: "Prior v1 formalization proving C_49a > 1.570428740017865 via a 26-point opposite-port chain."
 
@@ -133,10 +140,10 @@ automation:
 
 fidelity:
   divergences: >-
-    Challenge.lean states IsThreeSunflower, IsThreeSunflowerFree,
-    maxSunflowerFree, and sunflowerCapacity matching constants/49a.md;
-    C49a/Proof.lean proves both conclusions (exported by Solution.lean) without
-    exporting a concrete threshold N_0 for the asymptotic quantifier.
+    Challenge.lean states ordinary 3-sunflower-free families (IsThreeSunflower,
+    IsThreeSunflowerFree, maxSunflowerFree, sunflowerCapacity); C49a/Proof.lean
+    proves both conclusions (exported by Solution.lean) without exporting an
+    explicit threshold N_0 for the asymptotic quantifier.
 
 review:
   status: "unreviewed"
