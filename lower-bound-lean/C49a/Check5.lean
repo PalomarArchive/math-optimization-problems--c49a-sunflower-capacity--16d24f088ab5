@@ -1,6 +1,7 @@
 module
 
 public import C49a.CheckBase
+public import C49a.Check3
 
 @[expose] public section
 

@@ -2,10 +2,6 @@ module
 
 public import C49a.Data
 public import C49a.Automaton
-public import C49a.Check0
-public import C49a.Check1
-public import C49a.Check2
-public import C49a.Check3
 public import C49a.Check4
 public import C49a.Check5
 import Mathlib.Tactic.FinCases
