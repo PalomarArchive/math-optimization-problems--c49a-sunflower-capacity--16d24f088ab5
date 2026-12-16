@@ -5,19 +5,14 @@ import Mathlib.Data.Finset.Sum
 import Mathlib.Data.Finset.Sigma
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
-/-!
-# Finite-State Gluing Automaton and Stride-15 Growth Bounds
-
-The finite-state gluing definitions and inductive walk-counting proofs in the `Gluing` section
-(`Rel3`, `Fam`, `Edges`, `Strong`, `Layer`, `split_disjSum`, `choices`, `emit`, `prepend`,
-`recover`, `prepend_strong`, `prepend_card`, `count`, `walks`) are adapted from
-Will Kirschenman's `c49a-sunflower-15bit/Lean/Walk.lean`
+/-
+Adapted from Will Kirschenman's `c49a-sunflower-15bit/Lean/Walk.lean`
 (`willk30/optimization-certificates`, commit `44f4759345d070c369faa4b25e743f8c84701044`,
-licensed under CC BY-NC-SA 4.0).
-
-Modifications and additions: ported to Lean 4.36.0 `module` syntax, renamed `split` to
-`split_disjSum`, and added integer sub-eigenvector lower bounds (`count_subeig_lower`) and
-stride-15 asymptotic transfer (`stride15_asymptotics`).
+licensed under CC BY-NC-SA 4.0): finite-state gluing definitions and inductive
+walk-counting proofs (`Rel3`, `Fam`, `Edges`, `Strong`, `Layer`, `split_disjSum`,
+`choices`, `emit`, `prepend`, `recover`, `prepend_strong`, `prepend_card`, `count`,
+`walks`), ported to Lean 4.36.0 `module` syntax with integer sub-eigenvector lower
+bounds (`count_subeig_lower`) and stride-15 asymptotic transfer (`stride15_asymptotics`).
 -/
 
 @[expose] public section
