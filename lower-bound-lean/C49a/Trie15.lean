@@ -9,20 +9,17 @@ namespace C49aSunflower.Trie15
 
 open C49aSunflower.Gluing
 
-/-- LSB-first binary radix trie storing bitmasks in `[0, 2^d)`. -/
 inductive BitTrie : Type
   | empty : BitTrie
   | leaf : BitTrie
   | node (lo hi : BitTrie) : BitTrie
   deriving DecidableEq
 
-/-- Number of words stored in a well-formed trie. -/
 def size : BitTrie → ℕ
   | .empty => 0
   | .leaf => 1
   | .node lo hi => size lo + size hi
 
-/-- Decoded `Finset ℕ` of bitmasks represented by a trie of depth `d`. -/
 def words : ℕ → BitTrie → Finset ℕ
   | _, .empty => ∅
   | 0, .leaf => {0}
@@ -31,7 +28,6 @@ def words : ℕ → BitTrie → Finset ℕ
   | d + 1, .node lo hi =>
       (words d lo).image (fun x => 2 * x) ∪ (words d hi).image (fun x => 2 * x + 1)
 
-/-- Well-formedness: `.leaf` occurs only at depth `0` and `.node` only at depth `d + 1`. -/
 def wf : ℕ → BitTrie → Bool
   | _, .empty => true
   | 0, .leaf => true
@@ -39,7 +35,6 @@ def wf : ℕ → BitTrie → Bool
   | 0, .node _ _ => false
   | d + 1, .node lo hi => wf d lo && wf d hi
 
-/-- Compatibility of three natural-number bitmasks: no bit position has exactly two ones. -/
 def Compat (x y z : ℕ) : Prop :=
   (x &&& y) = (x &&& z) ∧ (x &&& y) = (y &&& z)
 
@@ -82,7 +77,6 @@ theorem compat_not_two_ones_lsb {x y z : ℕ} (h : Compat x y z)
   simp only [Nat.testBit_zero, hx, hy, hz] at h1
   contradiction
 
-/-- Decidable check that no triple `(x, y, z) ∈ t1 × t2 × t3` is compatible. -/
 def avoid : ℕ → BitTrie → BitTrie → BitTrie → Bool
   | _, .empty, _, _ => true
   | _, _, .empty, _ => true
@@ -96,8 +90,6 @@ def avoid : ℕ → BitTrie → BitTrie → BitTrie → Bool
       avoid d h1 h2 h3
   | _, _, _, _ => true
 
-/-- Decidable check that `t` is well-formed and strongly `3`-sunflower-free
-(`∀ x y z ∈ t, Compat x y z → x = y ∧ y = z`). -/
 def safe : ℕ → BitTrie → Bool
   | _, .empty => true
   | 0, .leaf => true
@@ -201,7 +193,6 @@ theorem safe_sound : ∀ (d : ℕ) (t : BitTrie),
       · obtain ⟨rfl, rfl⟩ := safe_sound d hi hhi hu hv hw (compat_div2_step (bu := 1) (bv := 1) (bw := 1) (by omega) (by omega) (by omega) (by simpa using hc))
         exact ⟨rfl, rfl⟩
 
-/-- Convert a natural-number bitmask `m` to a subset of `Fin n`. -/
 def natToFinset (n : ℕ) (m : ℕ) : Finset (Fin n) :=
   Finset.univ.filter (fun i : Fin n => m.testBit i.val)
 

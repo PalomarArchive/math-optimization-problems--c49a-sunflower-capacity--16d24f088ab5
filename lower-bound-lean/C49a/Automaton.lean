@@ -108,7 +108,6 @@ end Gluing
 
 section Growth
 
-/-- Integer sub-eigenvector lower bound on `count M last (k + K0) i`. -/
 theorem count_subeig_lower {S : ℕ} (M : Fin S → Fin S → ℕ) (last v : Fin S → ℕ)
     (P Q K0 D : ℕ) (hQ : 0 < Q) (hD : 0 < D)
     (hstep : ∀ i : Fin S, P * v i ≤ Q * ∑ j : Fin S, M i j * v j)
@@ -182,7 +181,6 @@ theorem stride15_asymptotics {ρ C₁ q : ℝ} {K0 : ℕ}
     have hpow : r ^ (15 : ℕ) ≤ q ^ (15 : ℕ) := pow_le_pow_left₀ hr_pos.le h 15
     rw [hr15] at hpow
     linarith
-  -- All-n lower bound: for n >= 15*K0 + 2, C2 * r^n <= f(n)
   set N0 : ℕ := 15 * K0 + 2
   set C2 : ℝ := C₁ / r ^ (15 * K0 + 17)
   have hC2 : 0 < C2 := div_pos hC₁ (pow_pos hr_pos _)
@@ -206,7 +204,6 @@ theorem stride15_asymptotics {ρ C₁ q : ℝ} {K0 : ℕ}
       _ = C₁ * ρ ^ k := by dsimp [C2]; field_simp [hden_pos.ne']
       _ ≤ (maxSunflowerFree (15 * (k + K0) + 2) : ℝ) := hchain k
       _ ≤ (maxSunflowerFree n : ℝ) := hmono
-  -- Eventual strict exceedance q^n < f(n)
   have hqr_lt1 : q / r < 1 := (div_lt_one hr_pos).mpr hq_lt_r
   have hqr_nn : 0 ≤ q / r := div_nonneg hq_pos.le hr_pos.le
   obtain ⟨N1, hN1⟩ := exists_pow_lt_of_lt_one hC2 hqr_lt1
@@ -223,7 +220,6 @@ theorem stride15_asymptotics {ρ C₁ q : ℝ} {K0 : ℕ}
       rw [div_pow, div_lt_iff₀ hr_pow_pos] at hpow_n
       exact hpow_n
     exact lt_of_lt_of_le h1 (hall n hn0)
-  -- Strict limsup > q
   have hmid_gt : q < (q + r) / 2 := by linarith
   have hmid_lt : (q + r) / 2 < r := by linarith
   set qm : ℝ := (q + r) / 2

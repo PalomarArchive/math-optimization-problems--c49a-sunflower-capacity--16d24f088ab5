@@ -14,7 +14,7 @@ Three pairwise distinct subsets $A, B, C \subseteq [n]$ form a **$3$-sunflower**
 - **Naslund and Sawin (2017)** ([doi:10.1017/fms.2017.12](https://doi.org/10.1017/fms.2017.12)) proved the upper bound $C_{49a} \le 3 / 2^{2/3} \approx 1.88988$.
 - **Deuber, Erdős, Gunderson, Kostochka, and Meyer (1997)** ([doi:10.1006/jcta.1997.2778](https://doi.org/10.1006/jcta.1997.2778), Lemmas 3.1 and 4.4) introduced opposite-port gluing for Sperner strongly $3$-sunflower-free families.
 - **G. Du (2026, `v1` of this repository)** proved $C_{49a} > 1.570428740017865$ via a $26$-point opposite-port chain.
-- **Manan Gupta (2026)** (`mnn31/sunflower-49a`, CC0 1.0 set data) and **Will Kirschenman (2026)** (`willk30/optimization-certificates`, commit `44f4759345d070c369faa4b25e743f8c84701044`, MIT License) constructed a $4$-state, $15$-bit finite-state walk anchored on a $17$-point, $1{,}754$-set strongly $3$-sunflower-free two-port base block, reaching spectral radius $\approx 881.52414$ ($> 1.57162506806634606505*$).
+- **Manan Gupta (2026)** (`mnn31/sunflower-49a`, CC0 1.0 set data) and **Will Kirschenman (2026)** (`willk30/optimization-certificates`, commit `44f4759345d070c369faa4b25e743f8c84701044`, MIT License) constructed a $4$-state, $15$-bit finite-state walk anchored on a $17$-point, $1{,}754$-set strongly $3$-sunflower-free two-port base block, reaching spectral radius $\approx 881.52414$ ($> 1.57162506806634606505*$). No source code from `willk30/optimization-certificates` is copied here; this formalization adapts the finite-state $15$-bit walk construction mathematically and reuses Manan Gupta's public-domain (CC0 1.0) $17$-point base set data on states $\{0, 1\}$.
 
 ### Improvement in `v2`
 
@@ -41,7 +41,7 @@ the automaton yields strongly $3$-sunflower-free families on $15 k + 2$ points o
 
 ## Proof Architecture
 
-The Lean development spans 8 `.lean` files (`Solution.lean` imports `C49a.Proof`, never `Challenge.lean`):
+The Lean development spans 9 `.lean` files (6 proof modules under `C49a/`, plus `Solution.lean`, `Challenge.lean`, and `AxiomAudit.lean`; `Solution.lean` imports `C49a.Proof` and never imports `Challenge.lean`):
 
 1. **Canonical Definitions (`Challenge.lean`, `C49a/Defs.lean`)**:
    Defines `C49aSunflower.IsThreeSunflower`, `C49aSunflower.IsThreeSunflowerFree`, `C49aSunflower.maxSunflowerFree`, `C49aSunflower.sunflowerCapacity`, and `C49aSunflower.recordBound = 1571634061627 / 10^12`.

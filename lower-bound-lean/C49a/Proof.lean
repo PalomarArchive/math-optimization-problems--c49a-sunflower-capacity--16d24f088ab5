@@ -17,7 +17,6 @@ def checkOne (i j k a b c : State) : Bool :=
   (allowedB a b c && (!(a == b && b == c) || (i == j && j == k))) ||
   avoid 15 (edge i a) (edge j b) (edge k c)
 
-/-- Ordered check: verifies `checkOne` whenever `eIdx i a ≤ eIdx j b ≤ eIdx k c`. -/
 def checkOrdered : Bool :=
   (List.finRange 10).all fun i =>
   (List.finRange 10).all fun a =>
@@ -118,7 +117,6 @@ theorem layer_all : Layer allowed allowed family := by
   obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hz
   have hc : Compat u v w :=
     compat_of_interEq (words_lt 15 _ hu) (words_lt 15 _ hv) (words_lt 15 _ hw) he
-  -- Sort the 3 pairs (i,a,u), (j,b,v), (k,c,w) into eIdx-nondecreasing order (6 cases)
   by_cases h12 : eIdx i a ≤ eIdx j b
   · by_cases h23 : eIdx j b ≤ eIdx k c
     · obtain ⟨h1, h2⟩ := layer_ordered h12 h23 hallow hu hv hw hc

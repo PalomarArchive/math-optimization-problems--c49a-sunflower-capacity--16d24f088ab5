@@ -37,9 +37,10 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Introduced the 4-state, 15-bit walk over the 17-point 1,754-set base family
-      (reaching > 1.57162506806634606505*). This v2 formalization refines states
-      2 and 3 and extends the finite-state automaton to 10 states with 40 non-empty
-      15-bit edge tries, certifying C_49a > 1571634061627 / 10^12.
+      (reaching > 1.57162506806634606505*). No source code is copied from this
+      repository; this v2 formalization adapts the finite-state walk construction
+      mathematically, refining states 2 and 3 and extending to 10 states with 40
+      non-empty 15-bit edge tries, certifying C_49a > 1571634061627 / 10^12.
   - title: "17-point, 1,754-set strongly 3-sunflower-free base data for 49a"
     authors:
       - "Manan Gupta"
@@ -143,6 +144,4 @@ fidelity:
 
 review:
   status: "unreviewed"
-  notes: >-
-    Unreviewed formalization prepared with Lean 4.36.0; comparator.json and
-    AxiomAudit.lean are included for mechanical verification.
+  notes: "Unreviewed."
