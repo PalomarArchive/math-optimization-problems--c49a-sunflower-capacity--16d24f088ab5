@@ -4,7 +4,7 @@ Lean 4.36.0 (`Mathlib v4.36.0`) formalization proving `C49aSunflower.c49a_sunflo
 
 $$C_{49a} := \limsup_{n \to \infty} f(n)^{1/n} > \frac{1571634061627}{10^{12}} = 1.571634061627,$$
 
-and $(1571634061627 / 10^{12})^n < f(n)$ for all sufficiently large $n$. Axiom checks are verified in `AxiomAudit.lean`.
+and $(1571634061627 / 10^{12})^n < f(n)$ for all sufficiently large $n$.
 
 ## Mathematical Context & Attribution
 
@@ -14,18 +14,18 @@ Three pairwise distinct subsets $A, B, C \subseteq [n]$ form a **$3$-sunflower**
 - **Naslund and Sawin (2017)** ([doi:10.1017/fms.2017.12](https://doi.org/10.1017/fms.2017.12)) proved the upper bound $C_{49a} \le 3 / 2^{2/3} \approx 1.88988$.
 - **Deuber, Erdős, Gunderson, Kostochka, and Meyer (1997)** ([doi:10.1006/jcta.1997.2778](https://doi.org/10.1006/jcta.1997.2778)) proved general Sperner product bounds (Lemma 3.1) and opposite-port gluing for strongly $3$-sunflower-free families (Lemma 4.4).
 - **G. Du (`v1` of this repository, [commit `b5b9c627`](https://github.com/math-optimization-problems/c49a-sunflower-capacity/tree/b5b9c627d75096ccbfd5288ec94977cd78437add))** proved $C_{49a} > 1.570428740017865$ via a $26$-point opposite-port chain.
-- **Will Kirschenman (2026)** ([`willk30/optimization-certificates@44f47593`](https://github.com/willk30/optimization-certificates/tree/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit); `Lean/` under **CC BY-NC-SA 4.0**, `Replay/` under **MIT**, building on the Kirschenman–Gupta 26-state development and earlier work listed in upstream [`SOURCES.md`](https://github.com/willk30/optimization-certificates/blob/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit/SOURCES.md)) constructed a $4$-state walk emitting $15$-bit words anchored on a $17$-point, $1{,}754$-set base family attributed in `Replay/Gupta-NOTICE.txt` to Manan Gupta (CC0 1.0), reaching spectral radius $\rho \approx 881.52414$ and per-coordinate growth rate $\rho^{1/15} > 1.57162506806634606505^*$ (the prior reported lower bound on `teorth/optimizationproblems` as of 2026-12-15). `C49a/Automaton.lean` adapts Kirschenman's `Lean/Walk.lean` (CC BY-NC-SA 4.0), and 8 of the 40 non-empty edge word sets have decoded word sets matching Kirschenman's pinned `Replay/*.txt` files (see [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)).
+- **Will Kirschenman (2026)** ([`willk30/optimization-certificates@44f47593`](https://github.com/willk30/optimization-certificates/tree/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit); `Lean/` under CC BY-NC-SA 4.0, `Replay/` under MIT, with upstream lineage in [`SOURCES.md`](https://github.com/willk30/optimization-certificates/blob/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit/SOURCES.md)) constructed a $4$-state walk emitting $15$-bit words anchored on a $17$-point, $1{,}754$-set base family (accompanied by Manan Gupta's CC0 1.0 notice in `Replay/Gupta-NOTICE.txt`). In commit `44f47593`, Kirschenman reports spectral radius $\rho \approx 881.52414$ and candidate lower bound $\rho^{1/15} > 1.57162506806634606505$. Here `C49a/Automaton.lean` adapts `Lean/Walk.lean`, and eight decoded edge lists match pinned `Replay/*.txt` files (see [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)).
 
 ### Ten-State Automaton (`v2`)
 
 The `v2` automaton has 10 states (`State := Fin 10`) emitting 15 bits per transition, with a symmetric allowed state-triple relation `allowed : State → State → State → Prop`, 40 non-empty edges, and 2,593 edge words total:
 
-| Edge subset | Edges (count) | Word count | Provenance relative to Kirschenman 4-state (`44f47593`) |
-| :--- | :--- | ---: | :--- |
-| Base block `{0,1} × {0,1}` | `0→0, 0→1, 1→0, 1→1` (4) | 1,754 | Matching decoded word sets from `Replay/{0,1,4,5}.txt` (Gupta CC0 1.0 notice) |
-| Unchanged `{0..3}` edges | `0→2, 0→3, 2→1, 3→1` (4) | 121 | Matching decoded word sets from `Replay/{2,3,9,13}.txt` (MIT) |
-| Modified `{0..3}` edges | `2→0` (83), `3→0` (139), `3→2` (41), `3→3` (2) (4) | 265 | `2→0` (+1 word), `3→0` (−1 word), `3→2` and `3→3` re-optimized |
-| Edges involving `{4..9}` | Transitions involving states `4..9` (28) | 453 | New in `v2` |
+| Edge subset | Edges | Edge count | Word count | Provenance relative to Kirschenman 4-state (`44f47593`) |
+| :--- | :--- | ---: | ---: | :--- |
+| Base block `{0,1} × {0,1}` | `0→0, 0→1, 1→0, 1→1` | 4 | 1,754 | Reproduces `Replay/{0,1,4,5}.txt` (directory includes Gupta CC0 1.0 notice) |
+| Unchanged `{0..3}` edges | `0→2, 0→3, 2→1, 3→1` | 4 | 121 | Reproduces `Replay/{2,3,9,13}.txt` (MIT) |
+| Modified `{0..3}` edges | `2→0, 3→0, 3→2, 3→3` | 4 | 265 | `2→0` (83, +1), `3→0` (139, −1), `3→2` (41) and `3→3` (2) re-optimized |
+| Edges involving `{4..9}` | Transitions involving states `4..9` | 28 | 453 | New in `v2` |
 
 The $10 \times 10$ transition count matrix $M$ is:
 
@@ -75,7 +75,7 @@ The Lean development comprises 16 `.lean` files (`Challenge.lean`, `Solution.lea
 
 ## Building & Verification
 
-Only the Comparator target statement in `Challenge.lean` (never imported by `Solution.lean`) contains a placeholder `sorry`; `Solution.lean` and all imported `C49a.*` modules use only standard axioms (`propext`, `Classical.choice`, `Quot.sound`), checked via `#guard_msgs` in `AxiomAudit.lean`.
+Only the Comparator target statement in `Challenge.lean` (never imported by `Solution.lean`) contains a placeholder `sorry`, and no file uses `native_decide`. `AxiomAudit.lean` uses `#guard_msgs` to check that `C49aSunflower.c49a_sunflower_lower_bound` depends only on `propext`, `Classical.choice`, and `Quot.sound`.
 
 ```bash
 lake exe cache get
@@ -90,4 +90,4 @@ Prepared with AI assistance (see `formalization.yaml`).
 
 ## License
 
-Copyright (c) 2026 G. Du, with adapted Lean walk-gluing proofs from Will Kirschenman (CC BY-NC-SA 4.0; see [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)). Licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International; non-commercial and share-alike terms apply to original/adapted repository code, while upstream MIT and CC0 1.0 notices are reproduced in [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)).
+Licensed under [CC-BY-NC-SA-4.0](../LICENSE); see [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for adapted proofs and upstream notices.

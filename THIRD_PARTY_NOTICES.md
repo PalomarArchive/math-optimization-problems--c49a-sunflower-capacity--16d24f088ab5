@@ -15,19 +15,19 @@ Original contributions and CC BY-NC-SA 4.0 adaptations in this repository (`c49a
   - Additions in `lower-bound-lean/C49a/Automaton.lean` include the integer sub-eigenvector lower bound (`count_subeig_lower`) and stride-15 asymptotic transfer (`stride15_asymptotics`) for the 10-state automaton.
 - **Shared Edge Word Data (`lower-bound-lean/C49a/Data.lean`)**:
   - No Lean or Python source code from `Replay/` is copied here. Among the 40 non-empty 15-bit edge tries (2,593 edge words total), 8 edges have decoded word sets matching those in Kirschenman's pinned `c49a-sunflower-15bit/Replay/*.txt` data files (1,875 words total):
-    - Four `{0, 1} × {0, 1}` base edges (`0 -> 0`, `0 -> 1`, `1 -> 0`, `1 -> 1`; 1,754 words), taken from `Replay/{0,1,4,5}.txt`, whose upstream README and `Replay/Gupta-NOTICE.txt` attribute the 17-point, 1,754-set base family to Manan Gupta under CC0 1.0.
+    - Four `{0, 1} × {0, 1}` base edges (`0 -> 0`, `0 -> 1`, `1 -> 0`, `1 -> 1`; 1,754 words), reproduced from Kirschenman's `Replay/{0,1,4,5}.txt`. His README identifies the 17-point, 1,754-set family, and the `Replay/` directory includes Gupta's CC0 1.0 notice, reproduced below.
     - Four non-base edges (`0 -> 2` [12 words], `0 -> 3` [10 words], `2 -> 1` [35 words], `3 -> 1` [64 words]; 121 words total), matching decoded word sets from `Replay/{2,3,9,13}.txt` (MIT-licensed upstream directory; full MIT notice reproduced below).
   - Four edges among `{0, 1, 2, 3}` are modified (`2 -> 0`: 82 to 83 words; `3 -> 0`: 140 to 139 words; `3 -> 2`: 41 re-optimized words; `3 -> 3`: 2 re-optimized words; 265 words total), and 28 new edges (453 words total) connect the six added states `{4, 5, 6, 7, 8, 9}`.
 
 ## 2. Base 17-Point, 1,754-Set Family Notice (CC0 1.0)
 
-The four `{0, 1} × {0, 1}` base edge word sets (1,754 words) were obtained from Kirschenman's pinned `c49a-sunflower-15bit/Replay/{0,1,4,5}.txt` (`44f4759345d070c369faa4b25e743f8c84701044`), which attributes the 17-point, 1,754-set base family to Manan Gupta and includes `Replay/Gupta-NOTICE.txt` verbatim:
+The four `{0, 1} × {0, 1}` base edge word sets (1,754 words) are reproduced from Kirschenman's pinned `c49a-sunflower-15bit/Replay/{0,1,4,5}.txt` (`44f4759345d070c369faa4b25e743f8c84701044`). His README identifies the 17-point family, and the `Replay/` directory includes `Replay/Gupta-NOTICE.txt` verbatim:
 
 ```text
 CC0 1.0 Universal. To the extent possible under law, Manan Gupta has waived all copyright and related rights to the set list and certificate data in this repository. The code is released under the MIT License.
 ```
 
-(Note: Manan Gupta's separate GitHub repository [`mnn31/sunflower-49a`](https://github.com/mnn31/sunflower-49a) documents a 26-point, 105,730-set construction; the 17-point, 1,754-set data reused here comes from Kirschenman's pinned `Replay/{0,1,4,5}.txt` files as documented above.)
+(Note: Manan Gupta's separate GitHub repository [`mnn31/sunflower-49a`](https://github.com/mnn31/sunflower-49a) documents a 26-point, 105,730-set construction; the 17-point, 1,754-set data reused here comes from Kirschenman's pinned `Replay/{0,1,4,5}.txt` files.)
 
 ## 3. Reproduced Upstream MIT License Notice (`Replay/LICENSE`)
 

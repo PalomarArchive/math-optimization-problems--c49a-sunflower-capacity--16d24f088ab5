@@ -9,8 +9,9 @@ project:
     and (1571634061627 / 10^12)^n < f(n) for all sufficiently large n
     (teorth/optimizationproblems constant 49a). Uses a 10-state, 15-bit strongly
     3-sunflower-free automaton anchored on the 17-point, 1,754-set base family
-    from Kirschenman's pinned Replay files (attributed to Manan Gupta under
-    CC0 1.0) and adapting Will Kirschenman's CC BY-NC-SA 4.0 walk-gluing proofs.
+    from Kirschenman's pinned Replay/{0,1,4,5}.txt files (accompanied by Manan
+    Gupta's CC0 1.0 notice) and adapting Will Kirschenman's CC BY-NC-SA 4.0
+    walk-gluing proofs.
     Numerical computation gives rho(M) approx. 881.599814267814; the Lean proof
     certifies the rational lower bound 88159981209768 / 10^11 on the
     per-transition growth rate via LSB-first radix tries and an integer
@@ -37,12 +38,13 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Introduced the 4-state, 15-bit walk (reaching > 1.57162506806634606505*),
-      building on the Kirschenman-Gupta 26-state development (see upstream
-      SOURCES.md). C49a/Automaton.lean adapts Lean/Walk.lean (CC BY-NC-SA 4.0),
-      and 8 of the 40 edge tries in C49a/Data.lean have decoded word sets
-      matching pinned Replay/{0,1,2,3,4,5,9,13}.txt (MIT / CC0 1.0; full
-      notices in THIRD_PARTY_NOTICES.md).
+      Introduced the 4-state, 15-bit walk (reporting candidate lower bound
+      > 1.57162506806634606505 in commit 44f47593), building on the
+      Kirschenman-Gupta 26-state development (see upstream SOURCES.md).
+      C49a/Automaton.lean adapts Lean/Walk.lean (CC BY-NC-SA 4.0), and eight
+      decoded edge lists in C49a/Data.lean match pinned
+      Replay/{0,1,2,3,4,5,9,13}.txt (MIT / CC0 1.0; full notices in
+      THIRD_PARTY_NOTICES.md).
   - title: "17-point, 1,754-set base family (as distributed in Kirschenman c49a-sunflower-15bit Replay/)"
     authors:
       - "Manan Gupta"
@@ -52,11 +54,10 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      CC0 1.0 17-point, 1,754-set strongly 3-sunflower-free base family as
-      distributed in Replay/{0,1,4,5}.txt (with Replay/Gupta-NOTICE.txt), used
-      on the upper-left 2x2 state transitions {0, 1} x {0, 1}. See also
-      Kirschenman's SOURCES.md for the upstream development chain with
-      mnn31/sunflower-49a and c49a-sunflower-26.
+      The four base edge lists ({0, 1} x {0, 1}) are reproduced from
+      Kirschenman's Replay/{0,1,4,5}.txt. Kirschenman's README identifies the
+      17-point family, and the Replay directory includes Replay/Gupta-NOTICE.txt
+      (CC0 1.0, reproduced in THIRD_PARTY_NOTICES.md).
   - title: "Intersection Statements for Systems of Sets"
     authors:
       - "Walter A. Deuber"
@@ -67,7 +68,7 @@ sources:
     id: "doi:10.1006/jcta.1997.2778"
     type: "paper"
     location: "Journal of Combinatorial Theory, Series A 79 (1997), 118-132"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
     note: "Lemma 3.1 gives general Sperner product bounds; Lemma 4.4 introduces opposite-port gluing for strongly 3-sunflower-free families."
   - title: "Combinatorial properties of systems of sets"
@@ -106,6 +107,9 @@ sources:
     note: "Public problem table defining C_49a and recording upper and lower bounds."
 
 related_formalizations:
+  - id: "https://github.com/willk30/optimization-certificates/tree/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit"
+    relationship: "adapts"
+    note: "Will Kirschenman's 4-state, 15-bit Lean development (commit 44f4759345d070c369faa4b25e743f8c84701044); C49a/Automaton.lean adapts Lean/Walk.lean (CC BY-NC-SA 4.0) for inductive walk counting and gluing."
   - id: "https://github.com/math-optimization-problems/c49a-sunflower-capacity/tree/b5b9c627d75096ccbfd5288ec94977cd78437add"
     relationship: "supersedes"
     note: "Prior v1 formalization proving C_49a > 1.570428740017865 via a 26-point opposite-port chain."

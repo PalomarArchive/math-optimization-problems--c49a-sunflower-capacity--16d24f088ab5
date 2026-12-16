@@ -1,6 +1,6 @@
 # Erdős–Szemerédi 3-Sunflower-Free Capacity Lower Bound (`C_49a`)
 
-Lean 4.36.0 (`Mathlib v4.36.0`) formalization proving:
+We prove the following bounds in Lean 4.36.0 (`Mathlib v4.36.0`):
 
 $$C_{49a} = \limsup_{n \to \infty} f(n)^{1/n} > \frac{1571634061627}{10^{12}} = 1.571634061627$$
 
@@ -26,4 +26,4 @@ Prepared with AI assistance (see [`lower-bound-lean/formalization.yaml`](lower-b
 
 ## License
 
-Copyright (c) 2026 G. Du, with adapted Lean walk-gluing proofs from Will Kirschenman (CC BY-NC-SA 4.0; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International; non-commercial and share-alike terms apply to adapted/original repository materials, while upstream MIT and CC0 1.0 notices are preserved in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
+Copyright (c) 2026 G. Du, with adapted Lean walk-gluing proofs from Will Kirschenman. Licensed under [CC-BY-NC-SA-4.0](LICENSE); see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream MIT and CC0 1.0 notices.
