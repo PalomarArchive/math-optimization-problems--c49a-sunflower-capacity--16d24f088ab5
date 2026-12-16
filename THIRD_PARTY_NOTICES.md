@@ -1,6 +1,6 @@
 # Third-Party Notices and Attribution
 
-Original contributions and CC BY-NC-SA 4.0 adaptations in this repository (`c49a-sunflower-capacity`) are licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International), Copyright (c) 2026 G. Du. Upstream license scopes and verbatim notices for third-party materials are recorded below.
+Original contributions and CC BY-NC-SA 4.0 adaptations in this repository (`c49a-sunflower-capacity`) are licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International), Copyright (c) 2026 G. Du; portions adapted from Will Kirschenman (CC BY-NC-SA 4.0). Upstream license scopes and verbatim MIT and CC0 1.0 notices are recorded below (the full CC BY-NC-SA 4.0 license text is in `LICENSE`).
 
 ## 1. Adapted Finite-State Walk Proofs and Shared Edge Data (CC BY-NC-SA 4.0 / MIT)
 
@@ -11,17 +11,17 @@ Original contributions and CC BY-NC-SA 4.0 adaptations in this repository (`c49a
   - Repository root `LICENSE` and `c49a-sunflower-15bit/Replay/` (`Replay/LICENSE`): **MIT License** (verbatim license and copyright notice reproduced in Section 3 below).
   - `c49a-sunflower-15bit/Replay/Gupta-NOTICE.txt`: **CC0 1.0 Universal** for Manan Gupta's underlying set list and certificate data (reproduced in Section 2 below).
 - **Adapted Lean Code (CC BY-NC-SA 4.0)**:
-  - `lower-bound-lean/C49a/Automaton.lean` (lines 20–111, declarations `Rel3`, `Fam`, `Edges`, `Strong`, `Layer`, `split_disjSum`, `choices`, `emit`, `prepend`, `recover`, `prepend_strong`, `prepend_card`, `count`, `walks`) is adapted from `c49a-sunflower-15bit/Lean/Walk.lean` (renamed `split` to `split_disjSum` and ported to Lean 4.36.0 `module` syntax).
+  - `lower-bound-lean/C49a/Automaton.lean` (lines 20–113, declarations `Rel3`, `Fam`, `Edges`, `Strong`, `Layer`, `split_disjSum`, `choices`, `emit`, `prepend`, `recover`, `prepend_strong`, `prepend_card`, `count`, `walks`) is adapted from `c49a-sunflower-15bit/Lean/Walk.lean` (renamed `split` to `split_disjSum` and ported to Lean 4.36.0 `module` syntax).
   - Additions in `lower-bound-lean/C49a/Automaton.lean` include the integer sub-eigenvector lower bound (`count_subeig_lower`) and stride-15 asymptotic transfer (`stride15_asymptotics`) for the 10-state automaton.
 - **Shared Edge Word Data (`lower-bound-lean/C49a/Data.lean`)**:
   - No Lean or Python source code from `Replay/` is copied here. Among the 40 non-empty 15-bit edge tries (2,593 edge words total), 8 edges have decoded word sets matching those in Kirschenman's pinned `c49a-sunflower-15bit/Replay/*.txt` data files (1,875 words total):
     - Four `{0, 1} × {0, 1}` base edges (`0 -> 0`, `0 -> 1`, `1 -> 0`, `1 -> 1`; 1,754 words), reproduced from Kirschenman's `Replay/{0,1,4,5}.txt`. His README identifies the 17-point, 1,754-set family, and the `Replay/` directory includes Gupta's CC0 1.0 notice, reproduced below.
     - Four non-base edges (`0 -> 2` [12 words], `0 -> 3` [10 words], `2 -> 1` [35 words], `3 -> 1` [64 words]; 121 words total), matching decoded word sets from `Replay/{2,3,9,13}.txt` (MIT-licensed upstream directory; full MIT notice reproduced below).
-  - Four edges among `{0, 1, 2, 3}` are modified (`2 -> 0`: 82 to 83 words; `3 -> 0`: 140 to 139 words; `3 -> 2`: 41 re-optimized words; `3 -> 3`: 2 re-optimized words; 265 words total), and 28 new edges (453 words total) connect the six added states `{4, 5, 6, 7, 8, 9}`.
+  - Four edges among `{0, 1, 2, 3}` were modified by three insertions and three deletions in total (`2 -> 0`: 82 retained, +1; `3 -> 0`: 139 retained, -1; `3 -> 2`: 40 retained, +1/-1; `3 -> 3`: 1 retained, +1/-1), retaining 262 of their 265 original edge-word entries (together with the 8 unchanged edges, 2,137 of the 2,593 edge-word entries match upstream). The six added states `{4, 5, 6, 7, 8, 9}` contribute 453 new edge-word entries on 28 new edges.
 
-## 2. Base 17-Point, 1,754-Set Family Notice (CC0 1.0)
+## 2. Gupta's CC0 Notice Distributed with the Upstream Replay Files
 
-The four `{0, 1} × {0, 1}` base edge word sets (1,754 words) are reproduced from Kirschenman's pinned `c49a-sunflower-15bit/Replay/{0,1,4,5}.txt` (`44f4759345d070c369faa4b25e743f8c84701044`). His README identifies the 17-point family, and the `Replay/` directory includes `Replay/Gupta-NOTICE.txt` verbatim:
+The four `{0, 1} × {0, 1}` base edge word sets (1,754 words) are reproduced from Kirschenman's pinned `c49a-sunflower-15bit/Replay/{0,1,4,5}.txt` (`44f4759345d070c369faa4b25e743f8c84701044`). His README identifies the 17-point family, and the `Replay/` directory includes `Replay/Gupta-NOTICE.txt` (reproduced verbatim below). The original authorship of the 17-point family is not separately established here:
 
 ```text
 CC0 1.0 Universal. To the extent possible under law, Manan Gupta has waived all copyright and related rights to the set list and certificate data in this repository. The code is released under the MIT License.

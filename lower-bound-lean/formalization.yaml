@@ -45,19 +45,18 @@ sources:
       decoded edge lists in C49a/Data.lean match pinned
       Replay/{0,1,2,3,4,5,9,13}.txt (MIT / CC0 1.0; full notices in
       THIRD_PARTY_NOTICES.md).
-  - title: "17-point, 1,754-set base family (as distributed in Kirschenman c49a-sunflower-15bit Replay/)"
-    authors:
-      - "Manan Gupta"
+  - title: "Base edge lists Replay/{0,1,4,5}.txt (distributed in Kirschenman c49a-sunflower-15bit)"
     id: "https://github.com/willk30/optimization-certificates/blob/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit/Replay/Gupta-NOTICE.txt"
     type: "other"
     location: "https://github.com/willk30/optimization-certificates/tree/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit/Replay"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      The four base edge lists ({0, 1} x {0, 1}) are reproduced from
-      Kirschenman's Replay/{0,1,4,5}.txt. Kirschenman's README identifies the
-      17-point family, and the Replay directory includes Replay/Gupta-NOTICE.txt
-      (CC0 1.0, reproduced in THIRD_PARTY_NOTICES.md).
+      The four base edge lists ({0, 1} x {0, 1}; 1,754 words) are reproduced
+      from Kirschenman's pinned Replay/{0,1,4,5}.txt files. That directory
+      includes a CC0 1.0 notice by Manan Gupta (Replay/Gupta-NOTICE.txt,
+      reproduced verbatim in THIRD_PARTY_NOTICES.md). The original authorship
+      of the 17-point family is not separately established here.
   - title: "Intersection Statements for Systems of Sets"
     authors:
       - "Walter A. Deuber"
@@ -84,7 +83,7 @@ sources:
   - title: "Upper bounds for sunflower-free sets"
     authors:
       - "Eric Naslund"
-      - "William F. Sawin"
+      - "Will Sawin"
     id: "doi:10.1017/fms.2017.12"
     type: "paper"
     location: "Forum of Mathematics, Sigma 5 (2017), e15"

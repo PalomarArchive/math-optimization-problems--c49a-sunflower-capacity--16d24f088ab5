@@ -9,7 +9,7 @@ and $(1571634061627 / 10^{12})^n < f(n)$ for all sufficiently large $n$, for con
 ## Repository Layout
 
 - [`lower-bound-lean/`](lower-bound-lean/) — Lean project, certificate data, and proof documentation.
-- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — Upstream attribution, adaptation chain, and reproduced license notices (CC BY-NC-SA 4.0, MIT, CC0 1.0).
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — Upstream attribution, adaptation chain, CC BY-NC-SA 4.0 scope, and verbatim MIT and CC0 1.0 notices.
 - [`LICENSE`](LICENSE) — License text (`CC-BY-NC-SA-4.0`).
 
 ## Building
@@ -26,4 +26,4 @@ Prepared with AI assistance (see [`lower-bound-lean/formalization.yaml`](lower-b
 
 ## License
 
-Copyright (c) 2026 G. Du, with adapted Lean walk-gluing proofs from Will Kirschenman. Licensed under [CC-BY-NC-SA-4.0](LICENSE); see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream MIT and CC0 1.0 notices.
+Copyright (c) 2026 G. Du; portions adapted from Will Kirschenman (CC BY-NC-SA 4.0). Licensed under [CC-BY-NC-SA-4.0](LICENSE); see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for adaptation details and reproduced MIT and CC0 1.0 notices.

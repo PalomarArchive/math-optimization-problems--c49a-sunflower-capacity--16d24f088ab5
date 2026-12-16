@@ -24,7 +24,7 @@ The `v2` automaton has 10 states (`State := Fin 10`) emitting 15 bits per transi
 | :--- | :--- | ---: | ---: | :--- |
 | Base block `{0,1} × {0,1}` | `0→0, 0→1, 1→0, 1→1` | 4 | 1,754 | Reproduces `Replay/{0,1,4,5}.txt` (directory includes Gupta CC0 1.0 notice) |
 | Unchanged `{0..3}` edges | `0→2, 0→3, 2→1, 3→1` | 4 | 121 | Reproduces `Replay/{2,3,9,13}.txt` (MIT) |
-| Modified `{0..3}` edges | `2→0, 3→0, 3→2, 3→3` | 4 | 265 | `2→0` (83, +1), `3→0` (139, −1), `3→2` (41) and `3→3` (2) re-optimized |
+| Modified `{0..3}` edges | `2→0, 3→0, 3→2, 3→3` | 4 | 265 | 3 insertions & 3 deletions total; retains 262/265 upstream entries (`2→0`: +1, `3→0`: −1, `3→2`: +1/−1, `3→3`: +1/−1) |
 | Edges involving `{4..9}` | Transitions involving states `4..9` | 28 | 453 | New in `v2` |
 
 The $10 \times 10$ transition count matrix $M$ is:
