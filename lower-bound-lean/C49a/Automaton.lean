@@ -1,14 +1,15 @@
 module
 
+/-
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+Adapted from Will Kirschenman's `c49a-sunflower-15bit/Lean/Walk.lean` (commit `44f47593`, CC BY-NC-SA 4.0).
+Modified by G. Du, 2026, for Lean 4.36.0; see THIRD_PARTY_NOTICES.md.
+-/
+
 public import C49a.Gluing
 import Mathlib.Data.Finset.Sum
 import Mathlib.Data.Finset.Sigma
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-
-/-
-Adapted from Will Kirschenman's `c49a-sunflower-15bit/Lean/Walk.lean` (CC BY-NC-SA 4.0).
-Modified by G. Du, 2026, for Lean 4.36.0; see THIRD_PARTY_NOTICES.md.
--/
 
 @[expose] public section
 
