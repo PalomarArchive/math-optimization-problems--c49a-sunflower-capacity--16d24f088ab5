@@ -55,7 +55,7 @@ establishing $C_{49a} > 1571634061627 / 10^{12}$ and $f(n) > (1571634061627 / 10
 
 ## Proof Architecture
 
-The Lean development comprises 9 `.lean` files (`Challenge.lean`, `Solution.lean`, `AxiomAudit.lean`, and 6 modules under `C49a/`):
+The Lean development comprises 16 `.lean` files (`Challenge.lean`, `Solution.lean`, `AxiomAudit.lean`, and 13 modules under `C49a/`):
 
 1. **Definitions (`Challenge.lean`, `C49a/Defs.lean`)**:
    Defines `IsThreeSunflower`, `IsThreeSunflowerFree`, `maxSunflowerFree`, `sunflowerCapacity`, and `recordBound = 1571634061627 / 10^12` (`recordBound` is the certified rational threshold proved in this package).
@@ -65,8 +65,8 @@ The Lean development comprises 9 `.lean` files (`Challenge.lean`, `Solution.lean
    Defines LSB-first binary tries `BitTrie`, word decoding `words`, `safe`, and `avoid`, with lemmas relating these checks to `IsStrongSF` and cross-edge compatibility.
 4. **Finite-State Gluing & Asymptotics (`C49a/Automaton.lean`)**:
    Adapts Kirschenman's `Lean/Walk.lean` for inductive walk counting, proves the integer sub-eigenvector lower bound, and extends the stride-15 bounds from $15k + 32$ to all sufficiently large dimensions.
-5. **Data & Proof Assembly (`C49a/Data.lean`, `C49a/Proof.lean`, `Solution.lean`)**:
-   Encodes `allowedMask`, the 40 non-empty 15-bit edge tries, matrix $M$, and `subEig`. `C49a/Proof.lean` checks the 40 edge tries, checks each unordered compatible triple of edges once (2,183 trie `avoid` checks), verifies the sub-eigenvector and rate inequalities via `decide +kernel`, and proves `c49a_sunflower_lower_bound`, which `Solution.lean` exports.
+5. **Data, Sharded Edge-Triple Verification & Proof Assembly (`C49a/Data.lean`, `C49a/CheckBase.lean`, `C49a/Check0.lean`–`C49a/Check5.lean`, `C49a/Proof.lean`, `Solution.lean`)**:
+   Encodes `allowedMask`, the 40 non-empty 15-bit edge tries, matrix $M$, and `subEig`. `C49a/CheckBase.lean` and `C49a/Check0.lean`–`C49a/Check5.lean` partition the 2,183 unordered compatible edge-triple `avoid` checks across 6 balanced shards verified via `decide +kernel`; `C49a/Proof.lean` checks the 40 edge tries, combines the 6 shard certificates, verifies the sub-eigenvector and rate inequalities via `decide +kernel`, and proves `c49a_sunflower_lower_bound`, which `Solution.lean` exports.
 
 ## Scope & Limitations
 

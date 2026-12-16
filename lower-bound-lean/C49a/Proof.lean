@@ -2,6 +2,12 @@ module
 
 public import C49a.Data
 public import C49a.Automaton
+public import C49a.Check0
+public import C49a.Check1
+public import C49a.Check2
+public import C49a.Check3
+public import C49a.Check4
+public import C49a.Check5
 import Mathlib.Tactic.FinCases
 
 @[expose] public section
@@ -10,64 +16,26 @@ namespace C49aSunflower.Proof
 
 open C49aSunflower C49aSunflower.Gluing C49aSunflower.Trie15 C49aSunflower.Automaton C49aSunflower.Data
 
-def eIdx (i a : State) : ℕ := i.val * 10 + a.val
-
-def checkOne (i j k a b c : State) : Bool :=
-  !allowedB i j k ||
-  (allowedB a b c && (!(a == b && b == c) || (i == j && j == k))) ||
-  avoid 15 (edge i a) (edge j b) (edge k c)
-
-def checkOrdered : Bool :=
-  (List.finRange 10).all fun i =>
-  (List.finRange 10).all fun a =>
-  if M i a == 0 then true else
-  (List.finRange 10).all fun j =>
-  (List.finRange 10).all fun b =>
-  if M j b == 0 || eIdx j b < eIdx i a then true else
-  (List.finRange 10).all fun k =>
-  if !allowedB i j k then true else
-  (List.finRange 10).all fun c =>
-  if M k c == 0 || eIdx k c < eIdx j b then true else
-  checkOne i j k a b c
-
 theorem clean_edges : ∀ i j : State, safe 15 (edge i j) = true := by decide +kernel
 theorem sizes_eq : ∀ i j : State, size (edge i j) = M i j := by decide +kernel
 theorem allowed_diag : ∀ i : State, allowed i i i := by decide +kernel
 theorem allowed_symm_12 : ∀ i j k : State, allowed i j k → allowed j i k := by decide +kernel
 theorem allowed_symm_23 : ∀ i j k : State, allowed i j k → allowed i k j := by decide +kernel
-theorem checkOrdered_ok : checkOrdered = true := by decide +kernel
 
 theorem checkOrdered_spec {i j k a b c : State}
     (hm1 : M i a ≠ 0) (hm2 : M j b ≠ 0) (hm3 : M k c ≠ 0)
     (h12 : eIdx i a ≤ eIdx j b) (h23 : eIdx j b ≤ eIdx k c)
     (hallow : allowed i j k) :
     checkOne i j k a b c = true := by
-  have h := checkOrdered_ok
-  unfold checkOrdered at h
-  rw [List.all_eq_true] at h
-  have hi := h i (List.mem_finRange i)
-  rw [List.all_eq_true] at hi
-  have ha := hi a (List.mem_finRange a)
-  have hma : (M i a == 0) = false := beq_false_of_ne hm1
-  rw [hma] at ha
-  simp only [Bool.false_eq_true, ↓reduceIte, List.all_eq_true] at ha
-  have hj := ha j (List.mem_finRange j)
-  have hb := hj b (List.mem_finRange b)
-  have hmb : (M j b == 0 || decide (eIdx j b < eIdx i a)) = false := by
-    simp [beq_false_of_ne hm2, Nat.not_lt.mpr h12]
-  rw [hmb] at hb
-  simp only [Bool.false_eq_true, ↓reduceIte, List.all_eq_true] at hb
-  have hk := hb k (List.mem_finRange k)
-  have haB : (!allowedB i j k) = false := by
-    have : allowedB i j k = true := hallow
-    simp [this]
-  rw [haB] at hk
-  simp only [Bool.false_eq_true, ↓reduceIte, List.all_eq_true] at hk
-  have hc := hk c (List.mem_finRange c)
-  have hmc : (M k c == 0 || decide (eIdx k c < eIdx j b)) = false := by
-    simp [beq_false_of_ne hm3, Nat.not_lt.mpr h23]
-  rw [hmc] at hc
-  simpa using hc
+  have hlt : (eIdx i a + eIdx j b + 2 * eIdx k c) % 6 < 6 := Nat.mod_lt _ (by omega)
+  match h : (eIdx i a + eIdx j b + 2 * eIdx k c) % 6 with
+  | 0 => exact checkOrderedShard_spec checkOrdered_shard0 hm1 hm2 hm3 h12 h23 hallow h
+  | 1 => exact checkOrderedShard_spec checkOrdered_shard1 hm1 hm2 hm3 h12 h23 hallow h
+  | 2 => exact checkOrderedShard_spec checkOrdered_shard2 hm1 hm2 hm3 h12 h23 hallow h
+  | 3 => exact checkOrderedShard_spec checkOrdered_shard3 hm1 hm2 hm3 h12 h23 hallow h
+  | 4 => exact checkOrderedShard_spec checkOrdered_shard4 hm1 hm2 hm3 h12 h23 hallow h
+  | 5 => exact checkOrderedShard_spec checkOrdered_shard5 hm1 hm2 hm3 h12 h23 hallow h
+  | _ + 6 => omega
 
 def family : Edges State State (Fin 15) :=
   fun i j => (words 15 (edge i j)).image (natToFinset 15)
@@ -212,8 +180,8 @@ theorem rate_ineq_ok : bound_num ^ 15 * Q_den < P_num * bound_den ^ 15 := by
 theorem c49a_sunflower_lower_bound :
     recordBound < sunflowerCapacity ∧
     ∀ᶠ n : ℕ in Filter.atTop, recordBound ^ n < (maxSunflowerFree n : ℝ) := by
-  have hQ : 0 < Q_den := by decide
-  have hD : 0 < D_init := by decide
+  have hQ : 0 < Q_den := by decide +kernel
+  have hD : 0 < D_init := by decide +kernel
   have hsub := count_subeig_lower M finish subEig P_num Q_den K0_init D_init hQ hD
     perron_step_ok init_cover_ok
   set ρ : ℝ := (P_num : ℝ) / (Q_den : ℝ)
