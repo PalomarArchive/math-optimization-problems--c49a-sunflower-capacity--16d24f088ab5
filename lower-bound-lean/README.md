@@ -2,23 +2,33 @@
 
 Lean 4.36.0 (`Mathlib v4.36.0`) formalization proving `C49aSunflower.c49a_sunflower_lower_bound`:
 
-$$C_{49a} := \mu_3^{\mathrm{S}} := \limsup_{n \to \infty} f(n)^{1/n} > \frac{1571634061627}{10^{12}} = 1.571634061627,$$
+$$C_{49a} := \limsup_{n \to \infty} f(n)^{1/n} > \frac{1571634061627}{10^{12}} = 1.571634061627,$$
 
-together with eventual finite-dimensional exceedance $(1571634061627 / 10^{12})^n < f(n)$ for all sufficiently large $n$. `Solution.lean` and all imported `C49a.*` modules contain `0` `sorry`s and use only standard axioms (`propext`, `Classical.choice`, `Quot.sound`); `Challenge.lean` carries `1` placeholder `sorry` for Comparator checking and is never imported by `Solution.lean`. The directory includes `comparator.json` and `AxiomAudit.lean` for Comparator and `#print axioms` verification.
+and $(1571634061627 / 10^{12})^n < f(n)$ for all sufficiently large $n$. Only the Comparator target statement in `Challenge.lean` (never imported by `Solution.lean`) contains a placeholder `sorry`; `Solution.lean` and all imported `C49a.*` modules use only standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Mathematical Context & Attribution
 
-Three pairwise distinct subsets $A, B, C \subseteq [n]$ form a **$3$-sunflower** ($\Delta$-system) if $A \cap B = A \cap C = B \cap C$. Writing $f(n)$ for the maximum cardinality of a $3$-sunflower-free family $\mathcal{F} \subseteq 2^{[n]}$, constant `49a` on [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/49a.html) tracks $C_{49a} = \limsup_{n \to \infty} f(n)^{1/n}$.
+Three pairwise distinct subsets $A, B, C \subseteq [n]$ form a **$3$-sunflower** ($\Delta$-system) if $A \cap B = A \cap C = B \cap C$. Writing $f(n)$ for the maximum cardinality of a $3$-sunflower-free family $\mathcal{F} \subseteq 2^{[n]}$, constant `49a` on [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/49a.html) tracks $C_{49a} = \limsup_{n \to \infty} f(n)^{1/n}$. In the proof, we construct *strongly* $3$-sunflower-free families (`IsStrongSF`, meaning $A \cap B = A \cap C = B \cap C \implies A = B = C$), which immediately imply the ordinary $3$-sunflower-free condition (`IsThreeSunflowerFree`) in `Challenge.lean`.
 
 - **Erdős and Szemerédi (1978)** ([doi:10.1016/0097-3165(78)90060-2](https://doi.org/10.1016/0097-3165(78)90060-2)) introduced the $3$-sunflower-free capacity problem.
 - **Naslund and Sawin (2017)** ([doi:10.1017/fms.2017.12](https://doi.org/10.1017/fms.2017.12)) proved the upper bound $C_{49a} \le 3 / 2^{2/3} \approx 1.88988$.
-- **Deuber, Erdős, Gunderson, Kostochka, and Meyer (1997)** ([doi:10.1006/jcta.1997.2778](https://doi.org/10.1006/jcta.1997.2778), Lemmas 3.1 and 4.4) introduced opposite-port gluing for Sperner strongly $3$-sunflower-free families.
-- **G. Du (2026, `v1` of this repository)** proved $C_{49a} > 1.570428740017865$ via a $26$-point opposite-port chain.
-- **Manan Gupta (2026)** (`mnn31/sunflower-49a`, CC0 1.0 set data) and **Will Kirschenman (2026)** (`willk30/optimization-certificates`, commit `44f4759345d070c369faa4b25e743f8c84701044`, MIT License) constructed a $4$-state, $15$-bit finite-state walk anchored on a $17$-point, $1{,}754$-set strongly $3$-sunflower-free two-port base block, reaching spectral radius $\approx 881.52414$ ($> 1.57162506806634606505*$). No source code from `willk30/optimization-certificates` is copied here; this formalization adapts the finite-state $15$-bit walk construction mathematically and reuses Manan Gupta's public-domain (CC0 1.0) $17$-point base set data on states $\{0, 1\}$.
+- **Deuber, Erdős, Gunderson, Kostochka, and Meyer (1997)** ([doi:10.1006/jcta.1997.2778](https://doi.org/10.1006/jcta.1997.2778)) proved general Sperner product bounds (Lemma 3.1) and opposite-port gluing for strongly $3$-sunflower-free families (Lemma 4.4).
+- **G. Du (2026, `v1` of this repository, commit `b5b9c627d75096ccbfd5288ec94977cd78437add`)** proved $C_{49a} > 1.570428740017865$ via a $26$-point opposite-port chain.
+- **Manan Gupta (2026)** ([`mnn31/sunflower-49a`](https://github.com/mnn31/sunflower-49a), CC0 1.0) provided the $17$-point, $1{,}754$-set strongly $3$-sunflower-free two-port base family.
+- **Will Kirschenman (2026)** ([`willk30/optimization-certificates`](https://github.com/willk30/optimization-certificates/tree/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit), commit `44f4759345d070c369faa4b25e743f8c84701044`; `Lean/` licensed under **CC BY-NC-SA 4.0**, root repository and `Replay/` under **MIT**) constructed a $4$-state walk emitting $15$-bit words anchored on Gupta's base family, reaching spectral radius $\approx 881.52414$ ($> 1.57162506806634606505^*$). The finite-state gluing definitions and inductive walk-counting proofs in `C49a/Automaton.lean` are adapted from Kirschenman's `Lean/Walk.lean` (CC BY-NC-SA 4.0), and 8 of the 40 non-empty edge word sets match Kirschenman's `Replay/*.txt` verbatim (see [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)).
 
-### Improvement in `v2`
+### Ten-State Automaton (`v2`)
 
-This `v2` formalization builds a **$10$-state, $15$-bit finite-state strongly $3$-sunflower-free automaton** (`State := Fin 10`) anchored on the same $17$-point, $1{,}754$-set base block on states $\{0, 1\}$, refining states $\{2, 3\}$ and adding six auxiliary states $\{4, 5, 6, 7, 8, 9\}$ with a symmetric allowed state-triple relation `allowed : State → State → State → Prop`. The $10 \times 10$ transition count matrix $M$ is:
+The `v2` automaton has 10 states (`State := Fin 10`) emitting 15 bits per transition, with a symmetric allowed state-triple relation `allowed : State → State → State → Prop`. It preserves Gupta's base block on `{0, 1}` and four edges from Kirschenman's 4-state walk, modifies four edges among `{0, 1, 2, 3}`, and adds six states `{4, …, 9}` with 28 new edges (40 non-empty edges, 2,593 edge words total):
+
+| Edge subset | Edges (count) | Word count | Provenance relative to Kirschenman 4-state (`44f47593`) |
+| :--- | :--- | ---: | :--- |
+| Base block `{0,1} × {0,1}` | `0→0, 0→1, 1→0, 1→1` (4) | 1,754 | Unchanged; Gupta CC0 1.0 data (`Replay/{0,1,4,5}.txt`) |
+| Unchanged `{0..3}` edges | `0→2, 0→3, 2→1, 3→1` (4) | 121 | Unchanged (`Replay/{2,3,9,13}.txt`) |
+| Modified `{0..3}` edges | `2→0` (83), `3→0` (139), `3→2` (41), `3→3` (2) (4) | 265 | `2→0` (+1 word), `3→0` (−1 word), `3→2` and `3→3` re-optimized |
+| New edges on `{4..9}` | Transitions involving states `4..9` (28) | 453 | New in `v2` |
+
+The $10 \times 10$ transition count matrix $M$ is:
 
 ```
   [562, 324,  12,  10,  11,   3,   1,   2,   0,   0]
@@ -33,45 +43,49 @@ This `v2` formalization builds a **$10$-state, $15$-bit finite-state strongly $3
   [  0,   0,   0,   0,   8,   0,   0,   0,   0,   0]
 ```
 
-The spectral radius of $M$ is $\rho(M) \approx 881.599814267814$, giving limiting rate $\rho(M)^{1/15} \approx 1.571634061885351$. Using an explicit positive integer sub-eigenvector $v \in \mathbb{N}^{10}$ satisfying $P \cdot v_i \le Q \cdot (M v)_i$ for all $i \in \mathrm{Fin}\, 10$ with $P = 88159981209768$ and $Q = 10^{11}$, together with $v_i \le 128026 \cdot (M^2 \cdot \mathrm{finish})_i$ and the exact integer inequality
+**Numerical estimate vs. certified bound**: Numerical eigenvalue computation gives $\rho(M) \approx 881.599814267814$ and $\rho(M)^{1/15} \approx 1.571634061885352$. Lean does not certify this numerical spectral radius; instead, it certifies an explicit positive integer sub-eigenvector $v \in \mathbb{N}^{10}$ satisfying $P \cdot v_i \le Q \cdot (M v)_i$ for all $i \in \mathrm{Fin}\,10$ with $P = 88159981209768$ and $Q = 10^{11}$, an initialization bound $v_i \le 128026 \cdot (M^2 \cdot \mathrm{finish})_i$ (offset $K_0 = 2$), and the exact integer inequality
 
-$$1571634061627^{15} \cdot 10^{11} < 88159981209768 \cdot (10^{12})^{15},$$
+$$1571634061627^{15} \cdot 10^{11} < 88159981209768 \cdot (10^{12})^{15}.$$
 
-the automaton yields strongly $3$-sunflower-free families on $15 k + 2$ points of cardinality $\ge C_1 (P / Q)^k$, proving $C_{49a} > 1.571634061627$ and eventual exceedance $(1.571634061627)^n < f(n)$.
+With $C_1 = (v_0 + v_1) / 128026$, the automaton yields strongly $3$-sunflower-free families on $15(k + 2) + 2 = 15k + 32$ points of cardinality
+
+$$f(15k + 32) \ge C_1 (P / Q)^k \qquad (k \ge 0),$$
+
+establishing $C_{49a} > 1571634061627 / 10^{12}$ and $f(n) > (1571634061627 / 10^{12})^n$ for all sufficiently large $n$.
 
 ## Proof Architecture
 
-The Lean development spans 9 `.lean` files (6 proof modules under `C49a/`, plus `Solution.lean`, `Challenge.lean`, and `AxiomAudit.lean`; `Solution.lean` imports `C49a.Proof` and never imports `Challenge.lean`):
+The Lean development comprises 9 `.lean` files (`Challenge.lean`, `Solution.lean`, `AxiomAudit.lean`, and 6 modules under `C49a/`):
 
-1. **Canonical Definitions (`Challenge.lean`, `C49a/Defs.lean`)**:
-   Defines `C49aSunflower.IsThreeSunflower`, `C49aSunflower.IsThreeSunflowerFree`, `C49aSunflower.maxSunflowerFree`, `C49aSunflower.sunflowerCapacity`, and `C49aSunflower.recordBound = 1571634061627 / 10^12`.
-2. **General Gluing Primitives (`C49a/Gluing.lean`)**:
-   Provides `IsInterEq`, `IsStrongSF`, `card_le_maxSunflowerFree_of_equiv`, and monotonicity `maxSunflowerFree_mono`.
-3. **15-Bit Radix Trie & Soundness (`C49a/Trie15.lean`)**:
-   Defines LSB-first binary tries `BitTrie`, exact word decoding `words`, `safe` (strong $3$-sunflower-freeness of a single edge trie), and `avoid` (absence of compatible triples across three tries), with kernel-checked soundness theorems `safe_sound`, `avoid_sound`, `card_words`, and `compat_of_interEq`.
+1. **Definitions (`Challenge.lean`, `C49a/Defs.lean`)**:
+   Defines `IsThreeSunflower`, `IsThreeSunflowerFree`, `maxSunflowerFree`, `sunflowerCapacity`, and `recordBound = 1571634061627 / 10^12` (`recordBound` is the certified rational threshold proved in this package).
+2. **Gluing Primitives (`C49a/Gluing.lean`)**:
+   Provides `IsInterEq`, `IsStrongSF`, `card_le_maxSunflowerFree_of_equiv`, and `maxSunflowerFree_mono` (also retains the `v1` opposite-port chain definitions, unused by `v2`).
+3. **15-Bit Radix Trie (`C49a/Trie15.lean`)**:
+   Defines LSB-first binary tries `BitTrie`, word decoding `words`, `safe`, and `avoid`, with lemmas relating these checks to `IsStrongSF` and cross-edge compatibility.
 4. **Finite-State Gluing & Asymptotics (`C49a/Automaton.lean`)**:
-   Proves inductive `Layer`/`Strong` preservation (`walks`), the integer sub-eigenvector lower bound (`count_subeig_lower`), and stride-$15$ capacity + eventual-exceedance transfer (`stride15_asymptotics`).
-5. **Automaton Data & Kernel Certificates (`C49a/Data.lean`, `C49a/Proof.lean`, `Solution.lean`)**:
-   Encodes the $10$-state `allowedMask`, all $40$ non-empty $15$-bit edge tries, matrix $M$, and sub-eigenvector `subEig`. `C49a.Proof` verifies `clean_edges`, `sizes_eq`, `allowed_diag`, symmetry, the $6$-fold symmetrized compatibility check `checkOrdered_ok` ($2{,}183$ non-empty trie `avoid` checks), `perron_step_ok`, `init_cover_ok`, and `rate_ineq_ok` via `decide +kernel`, concluding `C49aSunflower.c49a_sunflower_lower_bound`.
+   Adapts Kirschenman's `Lean/Walk.lean` for inductive walk counting, proves the integer sub-eigenvector lower bound, and extends the stride-15 bounds from $15k + 32$ to all sufficiently large dimensions.
+5. **Data & Proof Assembly (`C49a/Data.lean`, `C49a/Proof.lean`, `Solution.lean`)**:
+   Encodes `allowedMask`, the 40 non-empty 15-bit edge tries, matrix $M$, and `subEig`. `C49a/Proof.lean` checks the 40 edge tries, checks each unordered compatible triple of edges once (2,183 trie `avoid` checks), verifies the sub-eigenvector and rate inequalities via `decide +kernel`, and proves `c49a_sunflower_lower_bound`, which `Solution.lean` exports.
 
 ## Scope & Limitations
 
-- The formalization is currently unreviewed by an independent third party.
-- Only the strict asymptotic lower bound `recordBound < sunflowerCapacity` and eventual exceedance `∀ᶠ n, recordBound ^ n < maxSunflowerFree n` are exported in `Challenge.lean`; no concrete minimal threshold $N_0$ is exported.
+- The theorem gives no explicit concrete threshold $N_0$ for the asymptotic quantifier `∀ᶠ n, recordBound ^ n < maxSunflowerFree n`.
+- Offline search scripts used to discover the 10-state automaton are not included.
 
-## Building
+## Building & Verification
 
 ```bash
 lake exe cache get
 lake build
 ```
 
-## AI Assistance
+`lake build` builds `Challenge`, `Solution`, and `AxiomAudit` (which uses `#guard_msgs` to verify the exact axiom set). External Comparator verification is configured in `comparator.json`.
 
-Prepared with AI assistance.
+Prepared with AI assistance (see `formalization.yaml`).
 
 ---
 
 ## License
 
-Copyright (c) 2026 G. Du. Licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
+Copyright (c) 2026 G. Du, with adapted Lean walk-gluing proofs from Will Kirschenman (CC BY-NC-SA 4.0; see [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)). Licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).

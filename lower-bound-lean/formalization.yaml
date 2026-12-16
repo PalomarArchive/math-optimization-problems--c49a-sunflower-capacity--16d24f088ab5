@@ -4,16 +4,15 @@ version: "v0.4"
 project:
   name: "Lower Bound C_49a > 1.571634061627 on the Erdos-Szemeredi 3-Sunflower-Free Capacity"
   description: >-
-    Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the lower bound
+    Lean 4.36.0 + Mathlib v4.36.0 formalization proving
     C_49a := limsup_{n -> infty} f(n)^(1/n) > 1571634061627 / 10^12 (1.571634061627)
-    and eventual exceedance (1571634061627 / 10^12)^n < f(n) for the Erdos-Szemeredi
-    3-sunflower-free capacity (teorth/optimizationproblems constant 49a). Uses a
-    10-state, 15-bit finite-state strongly 3-sunflower-free automaton anchored on
-    the 17-point, 1,754-set two-port base block (CC0 1.0 data of Manan Gupta, used
-    in the 4-state 15-bit walk of Will Kirschenman reaching > 1.57162506806634606505*),
-    refining states 2 and 3 and extending to 10 states with spectral radius
-    approx. 881.599814267814, certified via LSB-first radix tries and an exact
-    integer sub-eigenvector lower bound.
+    and (1571634061627 / 10^12)^n < f(n) for all sufficiently large n
+    (teorth/optimizationproblems constant 49a). Uses a 10-state, 15-bit strongly
+    3-sunflower-free automaton anchored on Manan Gupta's CC0 1.0 17-point base
+    family and adapting Will Kirschenman's CC BY-NC-SA 4.0 walk-gluing proofs.
+    Numerical computation gives rho(M) approx. 881.599814267814; the Lean proof
+    certifies the exact rational growth factor 88159981209768 / 10^11 via
+    LSB-first radix tries and an integer sub-eigenvector.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -36,11 +35,12 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Introduced the 4-state, 15-bit walk over the 17-point 1,754-set base family
-      (reaching > 1.57162506806634606505*). No source code is copied from this
-      repository; this v2 formalization adapts the finite-state walk construction
-      mathematically, refining states 2 and 3 and extending to 10 states with 40
-      non-empty 15-bit edge tries, certifying C_49a > 1571634061627 / 10^12.
+      Introduced the 4-state, 15-bit walk over Gupta's 17-point base family
+      (reaching > 1.57162506806634606505*). Upstream Lean/ is licensed under
+      CC BY-NC-SA 4.0 (root repo and Replay/ under MIT). C49a/Automaton.lean
+      adapts Lean/Walk.lean (finite-state gluing definitions and inductive walk
+      counting), and 8 of the 40 edge word sets in C49a/Data.lean match
+      Replay/{0,1,2,3,4,5,9,13}.txt verbatim (see THIRD_PARTY_NOTICES.md).
   - title: "17-point, 1,754-set strongly 3-sunflower-free base data for 49a"
     authors:
       - "Manan Gupta"
@@ -59,10 +59,10 @@ sources:
       - "A. G. Meyer"
     id: "doi:10.1006/jcta.1997.2778"
     type: "paper"
-    location: "Journal of Combinatorial Theory, Series A 79 (1997), 118-132; Lemmas 3.1 and 4.4"
+    location: "Journal of Combinatorial Theory, Series A 79 (1997), 118-132"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Introduced opposite-port gluing for Sperner strongly 3-sunflower-free families."
+    note: "Lemma 3.1 gives general Sperner product bounds; Lemma 4.4 introduces opposite-port gluing for strongly 3-sunflower-free families."
   - title: "Combinatorial properties of systems of sets"
     authors:
       - "Paul Erdos"
@@ -95,19 +95,18 @@ sources:
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/49a.md"
     relationship: "background"
+    author_endorsement: "not-contacted"
     note: "Public problem table defining C_49a and recording upper and lower bounds."
 
 related_formalizations:
-  - id: "https://github.com/dxspacescience/c49a-sunflower-capacity"
+  - id: "https://github.com/dxspacescience/c49a-sunflower-capacity/tree/b5b9c627d75096ccbfd5288ec94977cd78437add"
     relationship: "supersedes"
-    note: "Prior v1 formalization in this repository proving C_49a > 1.570428740017865 via a 26-point opposite-port chain; this v2 proves C_49a > 1.571634061627 via a 10-state, 15-bit finite-state automaton."
+    note: "Prior v1 formalization proving C_49a > 1.570428740017865 via a 26-point opposite-port chain."
 
 status:
   scope: >-
-    Formal proof of C49aSunflower.c49a_sunflower_lower_bound in Solution.lean
-    and C49a/*.lean with 0 sorrys under standard axioms [propext,
-    Classical.choice, Quot.sound]; Challenge.lean retains 1 placeholder sorry
-    for Comparator verification.
+    sorry_count covers Solution.lean and its C49a.* import closure; the sole
+    placeholder sorry is in Challenge.lean for Comparator checking.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -128,20 +127,16 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        AI-assisted Lean 4.36.0 formalization and proof engineering for the
-        10-state 15-bit radix-trie automaton gluing proof, symmetrized
-        compatibility checking, and exact integer sub-eigenvector lower bound.
+        AI assisted with Lean 4.36.0 formalization of the LSB-first 15-bit radix
+        trie checker, integer sub-eigenvector and stride-15 asymptotic lemmas,
+        and documentation.
 
 fidelity:
   divergences: >-
-    The definitions IsThreeSunflower, IsThreeSunflowerFree, maxSunflowerFree,
-    and sunflowerCapacity in Challenge.lean match the limsup formulation
-    C_49a = limsup_{n -> infty} f(n)^(1/n) in teorth/optimizationproblems
-    constants/49a.md. Challenge.lean proves the strict rational lower bound
-    1571634061627 / 10^12 < sunflowerCapacity and eventual finite-dimensional
-    exceedance, without exporting an explicit concrete threshold N_0 for the
-    asymptotic quantifier.
+    Challenge.lean states IsThreeSunflower, IsThreeSunflowerFree,
+    maxSunflowerFree, and sunflowerCapacity matching constants/49a.md;
+    C49a/Proof.lean proves both conclusions (exported by Solution.lean) without
+    exporting a concrete threshold N_0 for the asymptotic quantifier.
 
 review:
   status: "unreviewed"
-  notes: "Unreviewed."

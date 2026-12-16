@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "c49a_hemi_26pt_15704",
+  "name": "c49a_sunflower_capacity_lb",
   "lakeDir": ".lake",
   "fixedToolchain": true
 }
