@@ -2,26 +2,18 @@
 version: "v0.4"
 
 project:
-  name: "Lower Bound C_49a > 1.570428740017865 on the Erdos-Szemeredi 3-Sunflower-Free Capacity"
+  name: "Lower Bound C_49a > 1.571634061627 on the Erdos-Szemeredi 3-Sunflower-Free Capacity"
   description: >-
-    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the
-    lower bound C_49a := limsup_{n -> infty} f(n)^(1/n) > 1570428740017865 / 10^15
-    (approx. 1.57042874) for the Erdos-Szemeredi 3-sunflower-free capacity
-    (teorth/optimizationproblems constant 49a), improving Pinho (2026, >= 1.5678643),
-    Tilley (2026, >= 1.567866388*), Rohrig (2026, > 1.567868436047630*), Sparks
-    (2026, > 1.5678684781350837082*), and Kawane (2026, > 1.5678696358*). Adapts
-    the Deuber-Erdos-Gunderson-Kostochka-Meyer (1997) opposite-port gluing method,
-    the exact 2x2 transfer-matrix chain count of [IRSI2026], and the 11-point,
-    121-set quadratic-residue family H of [Cla2026] on Z/11Z in a two-pendant
-    augmented block layout (adapting [Kos2026]), pairing them with a newly constructed
-    8-point, 27-set hemi-icosahedral host family X and two groups of 6 empty-pendant
-    host-mask entries E_1, E_2 (with host mask 252 shared between both groups, where
-    both pendant positions are empty; generating 305 + 305 = 610 final sets over the H-fibers,
-    added to the 104,866-set main family) to form an explicit 26-point, 105,476-set two-port
-    block with transfer matrix M = [[26417, 16008], [36634, 26417]] and certifying
-    rho(M)^(1/24) > 1570428740017865 / 10^15 under standard axioms [propext,
-    Classical.choice, Quot.sound] (subsequently refined by [FultzC492026] to > 1.570435863839853*
-    by adjoining 10 sets to this block).
+    Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the lower bound
+    C_49a := limsup_{n -> infty} f(n)^(1/n) > 1571634061627 / 10^12 (1.571634061627)
+    and eventual exceedance (1571634061627 / 10^12)^n < f(n) for the Erdos-Szemeredi
+    3-sunflower-free capacity (teorth/optimizationproblems constant 49a). Uses a
+    10-state, 15-bit finite-state strongly 3-sunflower-free automaton anchored on
+    the 17-point, 1,754-set two-port base block (CC0 1.0 data of Manan Gupta, used
+    in the 4-state 15-bit walk of Will Kirschenman reaching > 1.57162506806634606505*),
+    refining states 2 and 3 and extending to 10 states with spectral radius
+    approx. 881.599814267814, certified via LSB-first radix tries and an exact
+    integer sub-eigenvector lower bound.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -35,6 +27,28 @@ classification:
     - "05D05"
 
 sources:
+  - title: "Four states and 15-bit words for 49a"
+    authors:
+      - "Will Kirschenman"
+    id: "https://github.com/willk30/optimization-certificates/tree/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit"
+    type: "other"
+    location: "https://github.com/willk30/optimization-certificates/tree/44f4759345d070c369faa4b25e743f8c84701044/c49a-sunflower-15bit"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduced the 4-state, 15-bit walk over the 17-point 1,754-set base family
+      (reaching > 1.57162506806634606505*). This v2 formalization refines states
+      2 and 3 and extends the finite-state automaton to 10 states with 40 non-empty
+      15-bit edge tries, certifying C_49a > 1571634061627 / 10^12.
+  - title: "17-point, 1,754-set strongly 3-sunflower-free base data for 49a"
+    authors:
+      - "Manan Gupta"
+    id: "https://github.com/mnn31/sunflower-49a"
+    type: "other"
+    location: "https://github.com/mnn31/sunflower-49a"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "CC0 1.0 17-point, 1,754-set base family used on the upper-left 2x2 state transitions {0, 1} x {0, 1}."
   - title: "Intersection Statements for Systems of Sets"
     authors:
       - "Walter A. Deuber"
@@ -47,15 +61,7 @@ sources:
     location: "Journal of Combinatorial Theory, Series A 79 (1997), 118-132; Lemmas 3.1 and 4.4"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: >-
-      Substantive upstream source [DEGKM1997] introducing opposite-port gluing
-      for Sperner strongly 3-sunflower-free families. This formalization proves
-      the opposite-port gluing theorem and transfer-matrix Perron-Frobenius
-      asymptotics in Lean (C49a.Gluing, C49a.Asymptotics), and
-      newly constructs and verifies a 26-point, 105,476-set two-port block
-      (8-point hemi-icosahedral host X + two copies of the 11-point quadratic-
-      residue family H + two 6-entry host-mask groups E_1, E_2 generating 305 + 305
-      final sets) certifying C_49a > 1570428740017865 / 10^15.
+    note: "Introduced opposite-port gluing for Sperner strongly 3-sunflower-free families."
   - title: "Combinatorial properties of systems of sets"
     authors:
       - "Paul Erdos"
@@ -75,100 +81,13 @@ sources:
     location: "Forum of Mathematics, Sigma 5 (2017), e15"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Established the upper bound C_49a <= 3 / 2^(2/3) approx. 1.88988 ([NS2017])."
-  - title: "A lower bound on the 3-sunflower-free capacity"
-    authors:
-      - "Institute for Recursive Self Improvement"
-    id: "https://github.com/Aspect5/sunflower-free-capacity"
-    type: "other"
-    location: "https://github.com/Aspect5/sunflower-free-capacity"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: "Introduced exact 2x2 transfer-matrix counting of opposite-port DEGKM chains replacing the averaging step ([IRSI2026], reaching >= 1.5647730); adapted here in C49a/Gluing.lean and C49a/Asymptotics.lean."
-  - title: "Small base families for the 3-sunflower-free capacity"
-    contributors:
-      - name: "joshua17-create"
-        role: "maintainer"
-    id: "https://github.com/joshua17-create/sunflower-lower-bound"
-    type: "other"
-    location: "https://github.com/joshua17-create/sunflower-lower-bound"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: "Introduced the 11-point, 121-set pairwise-intersecting quadratic-residue family H on Z/11Z ([Cla2026], commit 6e34d78ab482), used as the two pendant copies in C49a/CoreMasks.lean."
-  - title: "A pendant chain for the 3-sunflower-free capacity"
-    authors:
-      - "Sylla"
-    id: "https://github.com/xSyllaa/sunflower-pendant-chain"
-    type: "other"
-    location: "https://github.com/xSyllaa/sunflower-pendant-chain"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: "Early pendant-gluing lower bounds C_49a >= 1.5675517 and 1.5678015 ([Syl2026])."
-  - title: "A two-pendant augmented base family for the 3-sunflower-free capacity"
-    authors:
-      - "Dennis Koshta"
-    id: "https://github.com/DennisKoshta/sunflower3-49a-certificate"
-    type: "other"
-    location: "https://github.com/DennisKoshta/sunflower3-49a-certificate"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: "Introduced the two-pendant augmented base-family layout gluing two copies of H with extra sets ([Kos2026], commit c4ee81737f9f, >= 1.5678599*); adapted here with the 8-point host X and empty-pendant host-mask groups E_1, E_2."
-  - title: "A 252303-set two-pendant base family for the 3-sunflower-free capacity"
-    authors:
-      - "Ricardo Pinho"
-    id: "https://github.com/rpinho/math-certificates/tree/a50021b04687719f4a2ea27609029982c980573e/c49/round1"
-    type: "other"
-    location: "https://github.com/rpinho/math-certificates/tree/a50021b04687719f4a2ea27609029982c980573e/c49/round1"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: "Prior unstarred lower bound C_49a >= 1.5678643 ([Pin2026])."
-  - title: "A 54-point construction for the Erdos-Szemeredi three-sunflower-free capacity"
-    authors:
-      - "Robert F. Tilley Jr."
-    id: "doi:10.5281/zenodo.24405229"
-    type: "other"
-    location: "https://doi.org/10.5281/zenodo.24405229"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: "Introduced the 54-point two-block join construction reaching C_49a >= 1.567866388204975* ([Til2026])."
-  - title: "A 54-point block for three-sunflower-free capacity"
-    authors:
-      - "Andre Rohrig"
-    id: "https://github.com/AndreRoehrig/optimization-constants-certificates/blob/812a0aa62e5ca32d6c3d09efa98045dca0bc6489/notes/c49.md"
-    type: "other"
-    location: "https://github.com/AndreRoehrig/optimization-constants-certificates/blob/812a0aa62e5ca32d6c3d09efa98045dca0bc6489/notes/c49.md"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: "Prior tabulated lower bound C_49a > 1.567868436047630* ([R2026e])."
-  - title: "A strict improved lower bound for three-sunflower-free capacity (C49)"
-    authors:
-      - "Zach Sparks"
-    id: "https://github.com/zpsparks2026/optimizationproblems/tree/299d5c0aa9937e8c3c4b5fce71db942a59e25c5f/research-artifacts/falsifai-c49"
-    type: "other"
-    location: "https://github.com/zpsparks2026/optimizationproblems/tree/299d5c0aa9937e8c3c4b5fce71db942a59e25c5f/research-artifacts/falsifai-c49"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: "Prior tabulated candidate lower bound C_49a > 1.5678684781350837082* ([SparksC492026])."
-  - title: "An Improved Lower Bound on the Erdos-Szemeredi 3-Sunflower-Free Capacity via Expanded Pendant Packing"
-    authors:
-      - "Reid Ryo Kawane"
-    id: "doi:10.5281/zenodo.25132853"
-    type: "other"
-    location: "https://doi.org/10.5281/zenodo.25132853"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: "Prior tabulated candidate lower bound C_49a > 1.5678696358162856844* ([KawaneC492026])."
-  - title: "A lower bound for the Erdos-Szemeredi 3-sunflower-free capacity"
-    authors:
-      - "Mitchel Fultz"
-    id: "https://github.com/fitchmultz/c49a-sunflower-capacity/tree/313ca1236facb932f250767ff0053792955f41f3"
-    type: "other"
-    location: "https://github.com/fitchmultz/c49a-sunflower-capacity/tree/313ca1236facb932f250767ff0053792955f41f3"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: "Subsequent sharper candidate lower bound C_49a > 1.570435863839853* ([FultzC492026], 13 Dec 2026), obtained by adjoining 10 sets to this 105,476-set block."
+    note: "Proved the upper bound C_49a <= 3 / 2^(2/3) approx. 1.88988."
   - title: "Optimization Problems: Constant 49a (Erdos-Szemeredi 3-sunflower-free capacity)"
     contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
       - name: "Terence Tao"
         role: "maintainer"
     id: "https://teorth.github.io/optimizationproblems/constants/49a.html"
@@ -177,13 +96,17 @@ sources:
     relationship: "background"
     note: "Public problem table defining C_49a and recording upper and lower bounds."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/dxspacescience/c49a-sunflower-capacity"
+    relationship: "supersedes"
+    note: "Prior v1 formalization in this repository proving C_49a > 1.570428740017865 via a 26-point opposite-port chain; this v2 proves C_49a > 1.571634061627 via a 10-state, 15-bit finite-state automaton."
 
 status:
   scope: >-
-    Complete formal proof of C49aSunflower.c49a_sunflower_lower_bound on Mathlib
-    v4.36.0 using only [propext, Classical.choice, Quot.sound], with no sorry in
-    the proof development (excluding the Comparator placeholder in Challenge.lean).
+    Formal proof of C49aSunflower.c49a_sunflower_lower_bound in Solution.lean
+    and C49a/*.lean with 0 sorrys under standard axioms [propext,
+    Classical.choice, Quot.sound]; Challenge.lean retains 1 placeholder sorry
+    for Comparator verification.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -204,24 +127,22 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline combinatorial search discovered the 8-point hemi-icosahedral
-        host X and augmentation sets E_1, E_2 outside Lean; separately,
-        AI-assisted Lean 4.36.0 formalization and tactic synthesis built the
-        CoreMasks bitmask certificates, Block26 gluing proofs, DEGKM chain
-        theorems, and repeated-squaring plus norm_num spectral asymptotics
-        (using decide +kernel, decide, norm_num, simp, omega, ring, linarith,
-        nlinarith, positivity, and field_simp).
+        AI-assisted Lean 4.36.0 formalization and proof engineering for the
+        10-state 15-bit radix-trie automaton gluing proof, symmetrized
+        compatibility checking, and exact integer sub-eigenvector lower bound.
 
 fidelity:
   divergences: >-
-    No hidden hypotheses relative to the capacity formulation C_49a =
-    limsup_{n -> infty} f(n)^(1/n) specified in teorth/optimizationproblems
-    constants/49a.md (following Erdos-Szemeredi 1978). Limitation: the proved lower
-    bound C_49a > 1.570428740017865 remains below the Naslund-Sawin upper bound
-    approx. 1.88988 and does not determine the exact value of C_49a.
+    The definitions IsThreeSunflower, IsThreeSunflowerFree, maxSunflowerFree,
+    and sunflowerCapacity in Challenge.lean match the limsup formulation
+    C_49a = limsup_{n -> infty} f(n)^(1/n) in teorth/optimizationproblems
+    constants/49a.md. Challenge.lean proves the strict rational lower bound
+    1571634061627 / 10^12 < sunflowerCapacity and eventual finite-dimensional
+    exceedance, without exporting an explicit concrete threshold N_0 for the
+    asymptotic quantifier.
 
 review:
   status: "unreviewed"
   notes: >-
-    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
-    human or third-party referee report accompanies this formalization.
+    Unreviewed formalization prepared with Lean 4.36.0; comparator.json and
+    AxiomAudit.lean are included for mechanical verification.

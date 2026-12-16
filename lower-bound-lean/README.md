@@ -1,55 +1,68 @@
-# C49a: Lower Bound `C_49a > 1.570428740017865` on the Erdős–Szemerédi 3-Sunflower-Free Capacity
+# C49a: Lower Bound `C_49a > 1.571634061627` on the Erdős–Szemerédi 3-Sunflower-Free Capacity
 
-This directory contains a self-contained Lean 4.36.0 (`Mathlib v4.36.0`) formalization proving `C49aSunflower.c49a_sunflower_lower_bound`: the Erdős–Szemerédi 3-sunflower-free capacity satisfies $C_{49a} > 1.570428740017865$. All constructions and kernel checks use only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) without `native_decide`.
+Lean 4.36.0 (`Mathlib v4.36.0`) formalization proving `C49aSunflower.c49a_sunflower_lower_bound`:
 
-## Mathematical Background & Comparison with Prior Literature
+$$C_{49a} := \mu_3^{\mathrm{S}} := \limsup_{n \to \infty} f(n)^{1/n} > \frac{1571634061627}{10^{12}} = 1.571634061627,$$
 
-Three pairwise distinct subsets $A, B, C \subseteq [n]$ form a **$3$-sunflower** ($\Delta$-system) if all three pairwise intersections coincide: $A \cap B = A \cap C = B \cap C$. Writing $f(n)$ for the maximum cardinality of a $3$-sunflower-free family $\mathcal{F} \subseteq 2^{[n]}$, the Erdős–Szemerédi $3$-sunflower-free capacity tracked as constant `49a` in [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/49a.html) is
+together with eventual finite-dimensional exceedance $(1571634061627 / 10^{12})^n < f(n)$ for all sufficiently large $n$. `Solution.lean` and all imported `C49a.*` modules contain `0` `sorry`s and use only standard axioms (`propext`, `Classical.choice`, `Quot.sound`); `Challenge.lean` carries `1` placeholder `sorry` for Comparator checking and is never imported by `Solution.lean`. The directory includes `comparator.json` and `AxiomAudit.lean` for Comparator and `#print axioms` verification.
 
-$$C_{49a} := \mu_3^{\mathrm{S}} := \limsup_{n \to \infty} f(n)^{1/n}.$$
+## Mathematical Context & Attribution
+
+Three pairwise distinct subsets $A, B, C \subseteq [n]$ form a **$3$-sunflower** ($\Delta$-system) if $A \cap B = A \cap C = B \cap C$. Writing $f(n)$ for the maximum cardinality of a $3$-sunflower-free family $\mathcal{F} \subseteq 2^{[n]}$, constant `49a` on [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/49a.html) tracks $C_{49a} = \limsup_{n \to \infty} f(n)^{1/n}$.
 
 - **Erdős and Szemerédi (1978)** ([doi:10.1016/0097-3165(78)90060-2](https://doi.org/10.1016/0097-3165(78)90060-2)) introduced the $3$-sunflower-free capacity problem.
-- **Naslund and Sawin (2017)** (`[NS2017]`, [doi:10.1017/fms.2017.12](https://doi.org/10.1017/fms.2017.12)) proved the upper bound $C_{49a} \le 3 / 2^{2/3} \approx 1.88988$.
-- **Deuber, Erdős, Gunderson, Kostochka, and Meyer (1997)** (`[DEGKM1997]`, [doi:10.1006/jcta.1997.2778](https://doi.org/10.1006/jcta.1997.2778), Lemmas 3.1 and 4.4) introduced opposite-port gluing for Sperner strongly $3$-sunflower-free families (yielding $> 1.551$).
-- **2026 transfer-matrix and pendant-gluing lower bounds** on `constants/49a.md` (an asterisk `*` indicates the catalog's current verification status on `teorth/optimizationproblems`): **IRSI (2026)** (`[IRSI2026]`) replaced the DEGKM averaging step with exact $2 \times 2$ transfer-matrix counting of opposite-port chains ($\ge 1.5647730$); `[Cla2026]` (`joshua17-create/sunflower-lower-bound`, October 2026) introduced the 10-point $K_5$-edge family $F$ ($75$ sets) and the 11-point, 121-set pairwise-intersecting quadratic-residue family $H$ on $\mathbb{Z}/11\mathbb{Z}$; **Sylla (2026)** (`[Syl2026]`) and **Koshta (2026)** (`[Kos2026]`, $\ge 1.5678599^*$) developed the two-pendant augmented base-family design; **Pinho (2026)** (`[Pin2026]`) reached $C_{49a} \ge 1.5678643$; and the 54-point two-block join lineage of **Tilley (2026)** (`[Til2026]`, $\ge 1.567866388204975^*$), **Röhrig (2026)** (`[R2026e]`, $> 1.567868436047630^*$), **Sparks (2026)** (`[SparksC492026]`, $> 1.5678684781350837082^*$), and **Kawane (2026)** (`[KawaneC492026]`, [doi:10.5281/zenodo.25132853](https://doi.org/10.5281/zenodo.25132853), $> 1.5678696358162856844^*$) further enlarged the 54-point block. Subsequent to this 105,476-set block (`[DuC492026]`), **Fultz (2026)** (`[FultzC492026]`, `> 1.570435863839853*`) adjoined 10 additional sets to the same 26-point block to obtain a 105,486-set family.
+- **Naslund and Sawin (2017)** ([doi:10.1017/fms.2017.12](https://doi.org/10.1017/fms.2017.12)) proved the upper bound $C_{49a} \le 3 / 2^{2/3} \approx 1.88988$.
+- **Deuber, Erdős, Gunderson, Kostochka, and Meyer (1997)** ([doi:10.1006/jcta.1997.2778](https://doi.org/10.1006/jcta.1997.2778), Lemmas 3.1 and 4.4) introduced opposite-port gluing for Sperner strongly $3$-sunflower-free families.
+- **G. Du (2026, `v1` of this repository)** proved $C_{49a} > 1.570428740017865$ via a $26$-point opposite-port chain.
+- **Manan Gupta (2026)** (`mnn31/sunflower-49a`, CC0 1.0 set data) and **Will Kirschenman (2026)** (`willk30/optimization-certificates`, commit `44f4759345d070c369faa4b25e743f8c84701044`, MIT License) constructed a $4$-state, $15$-bit finite-state walk anchored on a $17$-point, $1{,}754$-set strongly $3$-sunflower-free two-port base block, reaching spectral radius $\approx 881.52414$ ($> 1.57162506806634606505*$).
 
-Adapting the `[DEGKM1997]` opposite-port gluing framework, the exact $2 \times 2$ transfer-matrix chain count of `[IRSI2026]`, and the 11-point quadratic-residue pendant family $H$ of `[Cla2026]` in a two-pendant augmented architecture (adapting `[Kos2026]`), this formalization replaces the 10-point host $F$ with a newly discovered denser **$8$-point, $27$-set hemi-icosahedral host $X$** and **two groups of $6$ empty-pendant host-mask entries** $E_1 = \{94, 110, 214, 234, 242, 252\}$ and $E_2 = \{109, 117, 173, 185, 241, 252\}$ (with host mask $252$ shared by both groups, having both pendant bits empty); paired with the corresponding $H$-fibers, $E_1$ and $E_2$ each generate $305$ final sets ($610$ sets in total), which are adjoined to the $104{,}866$-set main family to yield $105{,}476$ sets. Because the smaller $8$-point host lowers the chain stride from $26$ (or $52$) to $24$ coordinates per glued block while preserving a large Perron eigenvalue, the resulting **$26$-point, $105{,}476$-set** Sperner strongly $3$-sunflower-free two-port block achieves a per-coordinate growth rate $\rho(M)^{1/24} \approx 1.57042874$ (improving `[KawaneC492026]` by $\approx +0.00256$, and subsequently refined by `[FultzC492026]` to $> 1.570435863839853^*$), with port-count matrix $N$ and opposite-port transfer matrix $M$:
+### Improvement in `v2`
 
-$$N = \begin{pmatrix} 16008 & 26417 \\ 26417 & 36634 \end{pmatrix}, \qquad M = \begin{pmatrix} 26417 & 16008 \\ 36634 & 26417 \end{pmatrix},$$
+This `v2` formalization builds a **$10$-state, $15$-bit finite-state strongly $3$-sunflower-free automaton** (`State := Fin 10`) anchored on the same $17$-point, $1{,}754$-set base block on states $\{0, 1\}$, refining states $\{2, 3\}$ and adding six auxiliary states $\{4, 5, 6, 7, 8, 9\}$ with a symmetric allowed state-triple relation `allowed : State → State → State → Prop`. The $10 \times 10$ transition count matrix $M$ is:
 
-and proves unconditionally in Lean 4.36.0:
+```
+  [562, 324,  12,  10,  11,   3,   1,   2,   0,   0]
+  [507, 361,   0,   0,   0,   0,   0,   0,   0,   0]
+  [ 83,  35,   0,   0,   0,   0,   0,   0,   0,   0]
+  [139,  64,  41,   2,  19,  14,   0,   7,   1,   1]
+  [  2,   4,   0,   0,   0,   0,   0,   0,   0,   0]
+  [  9,   0,   0,   0,   0,   0,   0,   0,   0,   0]
+  [  4,   2,  15,   0,  24,  20,   2,  18,   0,   0]
+  [  0,   1,   0,   0,   0,   0,   0,   0,   0,   0]
+  [  0,   1, 146,   0,  34,  44,   4,  50,   0,   6]
+  [  0,   0,   0,   0,   8,   0,   0,   0,   0,   0]
+```
 
-$$C_{49a} \ge \rho(M)^{1/24} = \left(26417 + \sqrt{586437072}\right)^{1/24} > \frac{1570428740017865}{10^{15}} \approx 1.57042874,$$
+The spectral radius of $M$ is $\rho(M) \approx 881.599814267814$, giving limiting rate $\rho(M)^{1/15} \approx 1.571634061885351$. Using an explicit positive integer sub-eigenvector $v \in \mathbb{N}^{10}$ satisfying $P \cdot v_i \le Q \cdot (M v)_i$ for all $i \in \mathrm{Fin}\, 10$ with $P = 88159981209768$ and $Q = 10^{11}$, together with $v_i \le 128026 \cdot (M^2 \cdot \mathrm{finish})_i$ and the exact integer inequality
 
-together with the eventual finite-dimensional inequality $(1570428740017865 / 10^{15})^n < f(n)$ for all sufficiently large $n$.
+$$1571634061627^{15} \cdot 10^{11} < 88159981209768 \cdot (10^{12})^{15},$$
+
+the automaton yields strongly $3$-sunflower-free families on $15 k + 2$ points of cardinality $\ge C_1 (P / Q)^k$, proving $C_{49a} > 1.571634061627$ and eventual exceedance $(1.571634061627)^n < f(n)$.
 
 ## Proof Architecture
 
-The Lean project spans 8 `.lean` files (`Solution.lean` imports `C49a.Defs`, `C49a.Block26`, and `C49a.Asymptotics`, never `Challenge.lean`; `AxiomAudit.lean` verifies standard-axiom usage) in five stages:
+The Lean development spans 8 `.lean` files (`Solution.lean` imports `C49a.Proof`, never `Challenge.lean`):
 
-1. **Canonical Definitions (`Challenge.lean`, `C49a.Defs`)**:
-   Defines `IsThreeSunflower`, `IsThreeSunflowerFree`, `maxSunflowerFree`, `sunflowerCapacity`, `transferPerronRoot`, and `recordBound = 1570428740017865 / 10^15`.
-2. **Bitmask Kernel Certificates (`C49a.CoreMasks`)**:
-   Verifies in pure Lean `Init` (no Mathlib imports) the individual Sperner and strongly $3$-sunflower-free properties of the $8$-point, $27$-set hemi-icosahedral host family $X$, the $11$-point, $121$-set pairwise-intersecting quadratic-residue family $H$ on $\mathbb{Z}/11\mathbb{Z}$, and the two $6$-entry empty-pendant host-mask sets $E_1, E_2$ (which generate $305 + 305 = 610$ final sets over the $H$-fibers), together with specific bitmask checks against projected host masks.
-3. **26-Point Two-Port Block (`C49a.Block26`)**:
-   Glues two copies of $H$ onto the two pendant coordinates of $X$ and adjoins $E_1, E_2$ on `Block26Dom = Fin 6 ⊕ (Fin 10 ⊕ Fin 10)` to construct `block26` ($105{,}476$ sets), combines the `CoreMasks` certificates with opposite-port and disjoint pendant-coordinate intersection lemmas to prove that the assembled family `block26` is Sperner and strongly $3$-sunflower-free, and certifies its exact port counts `block26_port_00 = 16008`, `block26_port_01 = 26417`, `block26_port_10 = 26417`, and `block26_port_11 = 36634`.
-4. **Opposite-Port Gluing Chains (`C49a.Gluing`)**:
-   Proves the Deuber–Erdős–Gunderson–Kostochka–Meyer opposite-port gluing theorem in Lean and builds arbitrarily long $3$-sunflower-free chains on $24(k + 1) + 2$ vertices governed by the transfer matrix $M$ (`chainVec_sum_le_maxSunflowerFree`).
-5. **Perron–Frobenius Spectral Asymptotics (`C49a.Asymptotics`, `Solution`)**:
-   Constructs the positive Perron eigenvector $w = (b, \rho - a)$ of $M$, extends to all dimensions $n \ge 26$ by monotonicity of `maxSunflowerFree`, proves `transferPerronRoot ^ (1 / 24) ≤ sunflowerCapacity`, bounds `recordBound ^ 24` above by an intermediate rational via repeated squaring and multiplication, and checks a squared inequality against the discriminant with `norm_num` to place the intermediate rational strictly below `transferPerronRoot`, concluding `recordBound < sunflowerCapacity` and eventual exceedance `recordBound ^ n < maxSunflowerFree n` (`C49aSunflower.c49a_sunflower_lower_bound`).
-
-### Arithmetic and Tactics
-
-Finite bitmask validity checks on $X$, $H$, $E_1$, $E_2$ and the 26-point port counts are verified inside the Lean 4.36.0 kernel using `decide +kernel` and `decide` (without `native_decide`); the repeated-squaring 24th-power bound, discriminant comparison against `transferPerronRoot`, gluing, and Perron–Frobenius asymptotic proofs use `norm_num`, `simp`, `omega`, `ring`, `linarith`, `nlinarith`, `positivity`, and `field_simp`.
+1. **Canonical Definitions (`Challenge.lean`, `C49a/Defs.lean`)**:
+   Defines `C49aSunflower.IsThreeSunflower`, `C49aSunflower.IsThreeSunflowerFree`, `C49aSunflower.maxSunflowerFree`, `C49aSunflower.sunflowerCapacity`, and `C49aSunflower.recordBound = 1571634061627 / 10^12`.
+2. **General Gluing Primitives (`C49a/Gluing.lean`)**:
+   Provides `IsInterEq`, `IsStrongSF`, `card_le_maxSunflowerFree_of_equiv`, and monotonicity `maxSunflowerFree_mono`.
+3. **15-Bit Radix Trie & Soundness (`C49a/Trie15.lean`)**:
+   Defines LSB-first binary tries `BitTrie`, exact word decoding `words`, `safe` (strong $3$-sunflower-freeness of a single edge trie), and `avoid` (absence of compatible triples across three tries), with kernel-checked soundness theorems `safe_sound`, `avoid_sound`, `card_words`, and `compat_of_interEq`.
+4. **Finite-State Gluing & Asymptotics (`C49a/Automaton.lean`)**:
+   Proves inductive `Layer`/`Strong` preservation (`walks`), the integer sub-eigenvector lower bound (`count_subeig_lower`), and stride-$15$ capacity + eventual-exceedance transfer (`stride15_asymptotics`).
+5. **Automaton Data & Kernel Certificates (`C49a/Data.lean`, `C49a/Proof.lean`, `Solution.lean`)**:
+   Encodes the $10$-state `allowedMask`, all $40$ non-empty $15$-bit edge tries, matrix $M$, and sub-eigenvector `subEig`. `C49a.Proof` verifies `clean_edges`, `sizes_eq`, `allowed_diag`, symmetry, the $6$-fold symmetrized compatibility check `checkOrdered_ok` ($2{,}183$ non-empty trie `avoid` checks), `perron_step_ok`, `init_cover_ok`, and `rate_ineq_ok` via `decide +kernel`, concluding `C49aSunflower.c49a_sunflower_lower_bound`.
 
 ## Scope & Limitations
 
-- The proof holds unconditionally under standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`). Offline discovery of the hemi-icosahedral host $X$ and empty-pendant augmentation sets $E_1, E_2$ lies outside Lean; every combinatorial condition and asymptotic inequality is checked inside Lean 4.36.0.
-- The bound $C_{49a} > 1.570428740017865$ remains below the Naslund–Sawin upper bound $3 / 2^{2/3} \approx 1.88988$ and does not determine the exact value of $C_{49a}$.
+- The formalization is currently unreviewed by an independent third party.
+- Only the strict asymptotic lower bound `recordBound < sunflowerCapacity` and eventual exceedance `∀ᶠ n, recordBound ^ n < maxSunflowerFree n` are exported in `Challenge.lean`; no concrete minimal threshold $N_0$ is exported.
 
 ## Building
 
 ```bash
+lake exe cache get
 lake build
 ```
 
@@ -61,4 +74,4 @@ Prepared with AI assistance.
 
 ## License
 
-This repository is licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
+Copyright (c) 2026 G. Du. Licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).

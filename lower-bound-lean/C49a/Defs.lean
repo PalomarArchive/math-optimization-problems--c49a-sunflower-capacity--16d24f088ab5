@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-
 @[expose] public section
 
 namespace C49aSunflower
@@ -19,12 +18,7 @@ noncomputable def maxSunflowerFree (n : ℕ) : ℕ :=
 noncomputable def sunflowerCapacity : ℝ :=
   Filter.limsup (fun n : ℕ => (maxSunflowerFree n : ℝ) ^ ((n : ℝ)⁻¹)) Filter.atTop
 
-noncomputable def transferPerronRoot : ℝ :=
-  ((26417 : ℝ) + 26417 +
-    Real.sqrt (((26417 : ℝ) - 26417) ^ 2 +
-      4 * (16008 : ℝ) * 36634)) / 2
-
 noncomputable def recordBound : ℝ :=
-  (1570428740017865 : ℝ) / (10 ^ 15 : ℝ)
+  (1571634061627 : ℝ) / (10 ^ 12 : ℝ)
 
 end C49aSunflower
